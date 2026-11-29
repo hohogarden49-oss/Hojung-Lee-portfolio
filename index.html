@@ -121,6 +121,9 @@ a{color:inherit}
 .card{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:20px 22px 16px;pointer-events:none;color:var(--ink)}
 .card-top{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--ink2)}
 .card .name{position:static;inset:auto;flex:1;padding:0;color:var(--ink);text-shadow:none}
+/* engraved lettering: dark top edge (cut wall in shadow), light bottom lip catching light */
+.card .name{opacity:.86;text-shadow:0 -1px 0 rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.34),0 0 1px rgba(0,0,0,.18)}
+.chipbox.light .card .name{opacity:.8;text-shadow:0 -1px 0 rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.55)}
 .card-bot{display:grid;border-top:1px solid var(--inkline);padding-top:4px}
 .card-link{pointer-events:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0;background:none;border:0;padding:8px 0;margin:0;color:var(--ink);font:inherit;font-size:14px;text-align:right;text-decoration:none;cursor:pointer}
 .card-link + .card-link{border-top:1px solid var(--inkline)}
