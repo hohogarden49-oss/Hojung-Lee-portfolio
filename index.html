@@ -190,6 +190,13 @@ a{color:inherit}
 .case-imgs{display:grid;gap:clamp(8px,1.2vw,16px)}
 .case-imgs img,.case-imgs video{display:block;width:100%;max-width:100%;height:auto;border-radius:4px;background:var(--moss)}
 .case-end{margin-top:clamp(40px,6vw,72px)}
+/* ---------- passcode gate ---------- */
+.gate{display:grid;gap:14px;max-width:420px;padding-block:clamp(24px,4vw,48px)}
+.gate-label{margin:0;color:var(--lichen);font-size:12px}
+.gate-row{display:flex;gap:10px;align-items:center}
+.gate-input{flex:1;min-width:0;font:inherit;font-size:20px;letter-spacing:.3em;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--bone)}
+.gate-input:focus{outline:none;border-color:var(--bone)}
+.gate-err{margin:0;color:var(--copper);font-size:12px}
 /* ---------- contact page ---------- */
 .contact-page .case-body{display:grid;gap:clamp(72px,9vw,140px);padding-bottom:clamp(56px,7vw,110px)}
 .contact-page .cp-grid{min-height:calc(100vh - 160px);align-content:center}
@@ -516,8 +523,16 @@ a.cp-btn{text-decoration:none;display:inline-block}
       <h2 class="h2" id="salomonH">Salomon XT EVO</h2>
       <p class="mono case-meta">Wear the colors of the places you explore</p>
     </header>
-    <div class="case-imgs">
-      <img src="images/salomon/01.jpg" alt="Salomon XT EVO Regional Special Edition, title board with Korean mountain and temple photography" loading="eager">
+    <form class="gate" id="salomonGate" autocomplete="off">
+      <p class="mono gate-label">Private project · enter passcode</p>
+      <div class="gate-row">
+        <input class="gate-input" id="salomonCode" type="password" inputmode="numeric" maxlength="12" aria-label="Passcode" placeholder="••••">
+        <button class="cp-btn mono" type="submit">Unlock</button>
+      </div>
+      <p class="mono gate-err" id="salomonErr" hidden>Incorrect passcode</p>
+    </form>
+    <div class="case-imgs" id="salomonImgs" hidden>
+      <img data-src="images/salomon/01.jpg" alt="Salomon XT EVO Regional Special Edition, title board with Korean mountain and temple photography">
     </div>
     <a class="enter case-end" href="#work">← Back to work</a>
   </div>
@@ -861,7 +876,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
       {t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF', img:'images/santafe/01.jpg', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
       {t:'Adventure-Community EV', b:'Rivian', d:'CMF', img:'images/rivian-cmf.jpg', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
       {t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
-      {t:'XT EVO Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
+      {t:'XT EVO Regional Edition', b:'Salomon', d:'Footwear CMF · Private', img:'images/salomon/cover.jpg', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
     ],
     auto: [
       {t:'Community Based Utility Vehicle', b:'Rivian · 2024', d:'Interior + Exterior', img:'images/cbuv.jpg', page:'cbuv', s:'An EV shaped for adventure and the community around it.', c:['#5E6A63','#B9AE9A','#2B302D','#D9D3C6']},
@@ -997,6 +1012,22 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const navEl=document.querySelector('.nav');
   const navBand=()=>navEl.classList.toggle('solid',scrollY>24);
   addEventListener('scroll',navBand,{passive:true}); navBand();
+
+  /* ---------- private project gate (Salomon) ---------- */
+  (function(){
+    const H='e2955c25a15d5d1ab6716b31c4408d81f40e98ca29376adf4c918fc73380562f';
+    const form=$('salomonGate'), imgs=$('salomonImgs'), err=$('salomonErr'), input=$('salomonCode');
+    if(!form) return;
+    function open(){ form.hidden=true; imgs.hidden=false; imgs.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');}); }
+    try{ if(sessionStorage.getItem('salomon-ok')===H) open(); }catch(e){}
+    async function sha(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+    form.addEventListener('submit',async ev=>{
+      ev.preventDefault();
+      let ok=false; try{ ok=(await sha(input.value.trim()))===H; }catch(e){ ok=false; }
+      if(ok){ err.hidden=true; try{sessionStorage.setItem('salomon-ok',H);}catch(e){} open(); }
+      else { err.hidden=false; input.select(); }
+    });
+  })();
 
   /* ---------- copy buttons on the contact page ---------- */
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
