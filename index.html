@@ -11,6 +11,28 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <title>Hojung Lee Portfolio</title>
+<!-- Google tag (gtag.js) — GA4, installed once for the whole single-page site -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EJT0V2BN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1EJT0V2BN2');
+  /* project pages open via #hash without a reload: record each one as a view_project event */
+  (function(){
+    var last='';
+    function track(){
+      var id=(location.hash||'').slice(1);
+      if(!id||id===last) return; last=id;
+      var sec=document.getElementById(id);
+      if(!sec||!sec.classList.contains('case')) return;
+      var h=sec.querySelector('h2');
+      gtag('event','view_project',{project_id:id,project_name:h?h.textContent.trim():id});
+    }
+    window.addEventListener('hashchange',track);
+    window.addEventListener('DOMContentLoaded',track);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+Antique:wght@400;500;700;900&display=swap">
