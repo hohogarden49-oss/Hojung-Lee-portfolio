@@ -215,14 +215,13 @@ a{color:inherit}
 .case-imgs img,.case-imgs video{display:block;width:100%;max-width:100%;height:auto;border-radius:4px;background:var(--moss)}
 .case-end{margin-top:clamp(40px,6vw,72px)}
 /* ---------- Santa Fe SCENE: overview + trim studies ---------- */
-.sf-bar{flex-wrap:wrap}
-.sf-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:center}
+.sf-nav{position:sticky;top:var(--sf-top,64px);z-index:3;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gut)) clamp(28px,4vw,48px);padding:10px var(--gutR) 10px var(--gut);background:rgba(244,239,228,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .sf-nav::-webkit-scrollbar{display:none}
 .sf-nav button{font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--lichen);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .sf-nav button:hover,.sf-nav button:focus-visible{color:var(--bone)}
 .sf-nav button[aria-current="true"]{color:var(--copper);border-color:var(--copper);background:rgba(158,79,30,.06)}
-.sf-sec{scroll-margin-top:130px}
-.sf-sec + .sf-sec{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.sf-sec{scroll-margin-top:calc(var(--sf-top,64px) + 72px)}
+#sf-research,#sf-trims,.sf-trim,#sf-summary{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
 .sf-head{display:grid;gap:8px;margin-bottom:clamp(24px,3vw,40px);max-width:60ch}
 .sf-head .eyebrow{margin:0}
 .sf-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-.015em}
@@ -241,10 +240,7 @@ a{color:inherit}
 .sf-card-d{color:var(--copper);font-size:15px}
 .sf-card-c{color:var(--lichen);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:900px){
-  .sf-nav{order:3;flex-basis:100%;justify-content:flex-start;margin-inline:-4px}
-  .sf-bar .case-count{display:none}
   .sf-cards{grid-template-columns:1fr}
-  .sf-sec{scroll-margin-top:120px}
 }
 /* ---------- passcode gate ---------- */
 .gate{display:grid;gap:14px;max-width:420px;padding-block:clamp(24px,4vw,48px)}
@@ -846,8 +842,16 @@ a.cp-btn{text-decoration:none;display:inline-block}
 
 <!-- CASE STUDY: Hyundai Santa Fe SCENE -->
 <section class="case" id="santa-fe-scene" aria-labelledby="sceneH" hidden>
-  <div class="case-bar wrap sf-bar">
+  <div class="case-bar wrap">
     <a class="mono case-back" href="#work">← Work</a>
+    <span class="mono case-count">3 trim studies</span>
+  </div>
+  <div class="case-body wrap">
+    <header class="case-head">
+      <p class="eyebrow mono">CMF Project · Hyundai · Premium trim</p>
+      <h2 class="h2" id="sceneH">Hyundai Santa Fe SCENE</h2>
+      <p class="mono case-meta">Hyundai sets the scene, you define the sense</p>
+    </header>
     <nav class="sf-nav mono" aria-label="Santa Fe SCENE sections">
       <button type="button" data-go="sf-overview" aria-current="true">Overview</button>
       <button type="button" data-go="sf-research">Research</button>
@@ -857,21 +861,12 @@ a.cp-btn{text-decoration:none;display:inline-block}
       <button type="button" data-go="sf-tastemaker">Tastemaker</button>
       <button type="button" data-go="sf-summary">Summary</button>
     </nav>
-    <span class="mono case-count">3 trim studies</span>
-  </div>
-  <div class="case-body wrap">
-    <section class="sf-sec" id="sf-overview" aria-labelledby="sceneH">
-      <header class="case-head">
-        <p class="eyebrow mono">CMF Project · Hyundai · Premium trim</p>
-        <h2 class="h2" id="sceneH">Hyundai Santa Fe SCENE</h2>
-        <p class="mono case-meta">Hyundai sets the scene, you define the sense</p>
-      </header>
+    <section class="sf-sec" id="sf-overview" aria-label="Overview">
       <div class="case-imgs">
         <img src="images/santafe/01.jpg" alt="Hyundai Santa Fe SCENE, board 1 of 36" loading="eager" width="2000" height="1009">
         <img src="images/santafe/02.jpg" alt="Hyundai Santa Fe SCENE, board 2 of 36" loading="eager" width="2000" height="1009">
         <img src="images/santafe/03n.jpg" alt="Hyundai Santa Fe SCENE, board 3 of 36" loading="lazy" width="3000" height="1793">
         <img src="images/santafe/04.jpg" alt="Hyundai Santa Fe SCENE, board 4 of 36" loading="lazy" width="2000" height="1009">
-        <img src="images/santafe/05.jpg" alt="Hyundai Santa Fe SCENE, board 5 of 36" loading="lazy" width="2000" height="1009">
       </div>
     </section>
 
@@ -881,6 +876,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
         <h3 class="sf-h" id="sf-research-h">Market, color &amp; lifestyle</h3>
       </header>
       <div class="case-imgs">
+        <img src="images/santafe/05.jpg" alt="Hyundai Santa Fe SCENE, board 5 of 36" loading="lazy" width="2000" height="1009">
         <img src="images/santafe/06.jpg" alt="Hyundai Santa Fe SCENE, board 6 of 36" loading="lazy" width="2000" height="1009">
         <img src="images/santafe/07.jpg" alt="Hyundai Santa Fe SCENE, board 7 of 36" loading="lazy" width="2000" height="1009">
         <img src="images/santafe/08.jpg" alt="Hyundai Santa Fe SCENE, board 8 of 36" loading="lazy" width="2000" height="1009">
@@ -1252,15 +1248,19 @@ a.cp-btn{text-decoration:none;display:inline-block}
       const t=$(b.dataset.go); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
     }));
     const secs=navBtns.map(b=>$(b.dataset.go)).filter(Boolean);
+    const nav=box.querySelector('.sf-nav');
+    function setTop(){ const h=box.querySelector('.case-bar').offsetHeight; if(h) box.style.setProperty('--sf-top',h+'px'); }
+    setTop(); addEventListener('resize',setTop);
     function mark(){
-      const bar=box.querySelector('.case-bar').getBoundingClientRect().bottom+120;
+      setTop();
+      const bar=nav.getBoundingClientRect().bottom+80;
       let cur=secs[0];
       secs.forEach(s=>{ if(s.getBoundingClientRect().top<=bar) cur=s; });
-      if(box.scrollTop+box.clientHeight>=box.scrollHeight-4) cur=secs[secs.length-1];
+      if(box.scrollTop>0&&box.scrollTop+box.clientHeight>=box.scrollHeight-4) cur=secs[secs.length-1];
       navBtns.forEach(b=>{ const on=b.dataset.go===cur.id; b.setAttribute('aria-current',on?'true':'false'); if(on&&b.scrollIntoView&&box.querySelector('.sf-nav').scrollWidth>box.querySelector('.sf-nav').clientWidth){ const n=box.querySelector('.sf-nav'); n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.clientWidth/2; } });
     }
     box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
-    addEventListener('resize',mark); mark();
+    addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); mark();
   })();
 
   /* ---------- copy buttons on the contact page ---------- */
