@@ -214,6 +214,38 @@ a{color:inherit}
 .case-imgs{display:grid;gap:clamp(8px,1.2vw,16px)}
 .case-imgs img,.case-imgs video{display:block;width:100%;max-width:100%;height:auto;border-radius:4px;background:var(--moss)}
 .case-end{margin-top:clamp(40px,6vw,72px)}
+/* ---------- Santa Fe SCENE: overview + trim studies ---------- */
+.sf-bar{flex-wrap:wrap}
+.sf-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:center}
+.sf-nav::-webkit-scrollbar{display:none}
+.sf-nav button{font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--lichen);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.sf-nav button:hover,.sf-nav button:focus-visible{color:var(--bone)}
+.sf-nav button[aria-current="true"]{color:var(--copper);border-color:var(--copper);background:rgba(158,79,30,.06)}
+.sf-sec{scroll-margin-top:130px}
+.sf-sec + .sf-sec{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.sf-head{display:grid;gap:8px;margin-bottom:clamp(24px,3vw,40px);max-width:60ch}
+.sf-head .eyebrow{margin:0}
+.sf-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-.015em}
+.sf-sub{margin:0;font-size:clamp(17px,1.5vw,20px);color:var(--bone)}
+.sf-kw,.sf-col{margin:0;color:var(--lichen);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sf-col i,.sf-card-c i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sf-grp + .sf-grp{margin-top:clamp(32px,4vw,56px)}
+.sf-lab{margin:0 0 14px;color:var(--copper);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.sf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(24px,3vw,40px)}
+.sf-card{display:grid;gap:8px;align-content:start;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;min-width:0}
+.sf-card-img{display:block;aspect-ratio:1200/575;max-width:100%;overflow:hidden;border-radius:6px;background:var(--moss)}
+.sf-card-img img{width:100%;height:100%;max-width:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sf-card:hover .sf-card-img img,.sf-card:focus-visible .sf-card-img img{transform:scale(1.04)}
+.sf-card-no{color:var(--lichen);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.sf-card-t{font-family:var(--f-display);font-weight:500;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.sf-card-d{color:var(--copper);font-size:15px}
+.sf-card-c{color:var(--lichen);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){
+  .sf-nav{order:3;flex-basis:100%;justify-content:flex-start;margin-inline:-4px}
+  .sf-bar .case-count{display:none}
+  .sf-cards{grid-template-columns:1fr}
+  .sf-sec{scroll-margin-top:120px}
+}
 /* ---------- passcode gate ---------- */
 .gate{display:grid;gap:14px;max-width:420px;padding-block:clamp(24px,4vw,48px)}
 .gate-label{margin:0;color:var(--lichen);font-size:12px}
@@ -814,57 +846,208 @@ a.cp-btn{text-decoration:none;display:inline-block}
 
 <!-- CASE STUDY: Hyundai Santa Fe SCENE -->
 <section class="case" id="santa-fe-scene" aria-labelledby="sceneH" hidden>
-  <div class="case-bar wrap">
+  <div class="case-bar wrap sf-bar">
     <a class="mono case-back" href="#work">← Work</a>
-    <span class="mono case-count">36 boards</span>
+    <nav class="sf-nav mono" aria-label="Santa Fe SCENE sections">
+      <button type="button" data-go="sf-overview" aria-current="true">Overview</button>
+      <button type="button" data-go="sf-research">Research</button>
+      <button type="button" data-go="sf-trims">Trims</button>
+      <button type="button" data-go="sf-cultivator">Cultivator</button>
+      <button type="button" data-go="sf-catalyst">Catalyst</button>
+      <button type="button" data-go="sf-tastemaker">Tastemaker</button>
+      <button type="button" data-go="sf-summary">Summary</button>
+    </nav>
+    <span class="mono case-count">3 trim studies</span>
   </div>
   <div class="case-body wrap">
-    <header class="case-head">
-      <p class="eyebrow mono">CMF Project · Hyundai · Premium trim</p>
-      <h2 class="h2" id="sceneH">Hyundai Santa Fe SCENE</h2>
-      <p class="mono case-meta">Hyundai sets the scene, you define the sense</p>
-    </header>
-    <div class="case-imgs">
-      <img src="images/santafe/01.jpg" alt="Hyundai Santa Fe SCENE, board 1 of 36" loading="eager">
-      <img src="images/santafe/02.jpg" alt="Hyundai Santa Fe SCENE, board 2 of 36" loading="eager">
-      <img src="images/santafe/03n.jpg" alt="Hyundai Santa Fe SCENE, board 3 of 36" loading="lazy">
-      <img src="images/santafe/04.jpg" alt="Hyundai Santa Fe SCENE, board 4 of 36" loading="lazy">
-      <img src="images/santafe/05.jpg" alt="Hyundai Santa Fe SCENE, board 5 of 36" loading="lazy">
-      <img src="images/santafe/06.jpg" alt="Hyundai Santa Fe SCENE, board 6 of 36" loading="lazy">
-      <img src="images/santafe/07.jpg" alt="Hyundai Santa Fe SCENE, board 7 of 36" loading="lazy">
-      <img src="images/santafe/08.jpg" alt="Hyundai Santa Fe SCENE, board 8 of 36" loading="lazy">
-      <img src="images/santafe/09.jpg" alt="Hyundai Santa Fe SCENE, board 9 of 36" loading="lazy">
-      <img src="images/santafe/10n.jpg" alt="Hyundai Santa Fe SCENE, board 10 of 36" loading="lazy">
-      <img src="images/santafe/11n.jpg" alt="Hyundai Santa Fe SCENE, board 11 of 36" loading="lazy">
-      <img src="images/santafe/12n.jpg" alt="Hyundai Santa Fe SCENE, board 12 of 36" loading="lazy">
-      <img src="images/santafe/13n.jpg" alt="Hyundai Santa Fe SCENE, board 13 of 36" loading="lazy">
-      <img src="images/santafe/14.jpg" alt="Hyundai Santa Fe SCENE, board 14 of 36" loading="lazy">
-      <img src="images/santafe/15.jpg" alt="Hyundai Santa Fe SCENE, board 15 of 36" loading="lazy">
-      <img src="images/santafe/16.jpg" alt="Hyundai Santa Fe SCENE, board 16 of 36" loading="lazy">
-      <img src="images/santafe/17.jpg" alt="Hyundai Santa Fe SCENE, board 17 of 36" loading="lazy">
-      <video src="images/scene/13b.mp4" poster="images/scene/13b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 1"></video>
-      <img src="images/santafe/19.jpg" alt="Hyundai Santa Fe SCENE, board 18 of 36" loading="lazy">
-      <img src="images/santafe/20.jpg" alt="Hyundai Santa Fe SCENE, board 19 of 36" loading="lazy">
-      <img src="images/santafe/21.jpg" alt="Hyundai Santa Fe SCENE, board 20 of 36" loading="lazy">
-      <img src="images/santafe/22.jpg" alt="Hyundai Santa Fe SCENE, board 21 of 36" loading="lazy">
-      <img src="images/santafe/23.jpg" alt="Hyundai Santa Fe SCENE, board 22 of 36" loading="lazy">
-      <img src="images/santafe/24.jpg" alt="Hyundai Santa Fe SCENE, board 23 of 36" loading="lazy">
-      <img src="images/santafe/25.jpg" alt="Hyundai Santa Fe SCENE, board 24 of 36" loading="lazy">
-      <video src="images/scene/20b.mp4" poster="images/scene/20b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 2"></video>
-      <img src="images/santafe/27.jpg" alt="Hyundai Santa Fe SCENE, board 25 of 36" loading="lazy">
-      <img src="images/santafe/28.jpg" alt="Hyundai Santa Fe SCENE, board 26 of 36" loading="lazy">
-      <img src="images/santafe/29.jpg" alt="Hyundai Santa Fe SCENE, board 27 of 36" loading="lazy">
-      <img src="images/santafe/30.jpg" alt="Hyundai Santa Fe SCENE, board 28 of 36" loading="lazy">
-      <img src="images/santafe/31.jpg" alt="Hyundai Santa Fe SCENE, board 29 of 36" loading="lazy">
-      <img src="images/santafe/32.jpg" alt="Hyundai Santa Fe SCENE, board 30 of 36" loading="lazy">
-      <img src="images/santafe/33.jpg" alt="Hyundai Santa Fe SCENE, board 31 of 36" loading="lazy">
-      <video src="images/scene/27b.mp4" poster="images/scene/27b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 3"></video>
-      <img src="images/santafe/35.jpg" alt="Hyundai Santa Fe SCENE, board 32 of 36" loading="lazy">
-      <img src="images/santafe/36.jpg" alt="Hyundai Santa Fe SCENE, board 33 of 36" loading="lazy">
-      <img src="images/santafe/37.jpg" alt="Hyundai Santa Fe SCENE, board 34 of 36" loading="lazy">
-      <img src="images/santafe/38.jpg" alt="Hyundai Santa Fe SCENE, board 35 of 36" loading="lazy">
-      <img src="images/santafe/39.jpg" alt="Hyundai Santa Fe SCENE, board 36 of 36" loading="lazy">
-    </div>
+    <section class="sf-sec" id="sf-overview" aria-labelledby="sceneH">
+      <header class="case-head">
+        <p class="eyebrow mono">CMF Project · Hyundai · Premium trim</p>
+        <h2 class="h2" id="sceneH">Hyundai Santa Fe SCENE</h2>
+        <p class="mono case-meta">Hyundai sets the scene, you define the sense</p>
+      </header>
+      <div class="case-imgs">
+        <img src="images/santafe/01.jpg" alt="Hyundai Santa Fe SCENE, board 1 of 36" loading="eager" width="2000" height="1009">
+        <img src="images/santafe/02.jpg" alt="Hyundai Santa Fe SCENE, board 2 of 36" loading="eager" width="2000" height="1009">
+        <img src="images/santafe/03n.jpg" alt="Hyundai Santa Fe SCENE, board 3 of 36" loading="lazy" width="3000" height="1793">
+        <img src="images/santafe/04.jpg" alt="Hyundai Santa Fe SCENE, board 4 of 36" loading="lazy" width="2000" height="1009">
+        <img src="images/santafe/05.jpg" alt="Hyundai Santa Fe SCENE, board 5 of 36" loading="lazy" width="2000" height="1009">
+      </div>
+    </section>
+
+    <section class="sf-sec" id="sf-research" aria-labelledby="sf-research-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Research</p>
+        <h3 class="sf-h" id="sf-research-h">Market, color &amp; lifestyle</h3>
+      </header>
+      <div class="case-imgs">
+        <img src="images/santafe/06.jpg" alt="Hyundai Santa Fe SCENE, board 6 of 36" loading="lazy" width="2000" height="1009">
+        <img src="images/santafe/07.jpg" alt="Hyundai Santa Fe SCENE, board 7 of 36" loading="lazy" width="2000" height="1009">
+        <img src="images/santafe/08.jpg" alt="Hyundai Santa Fe SCENE, board 8 of 36" loading="lazy" width="2000" height="1009">
+        <img src="images/santafe/09.jpg" alt="Hyundai Santa Fe SCENE, board 9 of 36" loading="lazy" width="2000" height="1009">
+        <img src="images/santafe/10n.jpg" alt="Hyundai Santa Fe SCENE, board 10 of 36" loading="lazy" width="2000" height="3103">
+        <img src="images/santafe/11n.jpg" alt="Hyundai Santa Fe SCENE, board 11 of 36" loading="lazy" width="2000" height="1367">
+        <img src="images/santafe/12n.jpg" alt="Hyundai Santa Fe SCENE, board 12 of 36" loading="lazy" width="2000" height="1008">
+        <img src="images/santafe/13n.jpg" alt="Hyundai Santa Fe SCENE, board 13 of 36" loading="lazy" width="2000" height="1008">
+      </div>
+    </section>
+
+    <section class="sf-sec" id="sf-trims" aria-labelledby="sf-trims-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Trim studies</p>
+        <h3 class="sf-h" id="sf-trims-h">Three users, three CMF directions</h3>
+      </header>
+      <div class="case-imgs">
+        <img src="images/santafe/14.jpg" alt="Hyundai Santa Fe SCENE, board 14 of 36" loading="lazy" width="2000" height="1009">
+      </div>
+      <div class="sf-cards">
+        <button class="sf-card" type="button" data-go="sf-cultivator">
+          <span class="sf-card-img"><img src="images/santafe/c16.jpg" width="1200" height="575" alt="" loading="lazy" width="2000" height="1009"></span>
+          <span class="mono sf-card-no">Trim 01</span>
+          <span class="sf-card-t">Cultivator</span>
+          <span class="sf-card-d">Harmony &amp; Softness</span>
+          <span class="mono sf-card-c"><i style="background:#936A5A"></i>Eclipse Rose Metallic</span>
+        </button>
+        <button class="sf-card" type="button" data-go="sf-catalyst">
+          <span class="sf-card-img"><img src="images/santafe/c24.jpg" width="1200" height="575" alt="" loading="lazy" width="2000" height="1009"></span>
+          <span class="mono sf-card-no">Trim 02</span>
+          <span class="sf-card-t">Catalyst</span>
+          <span class="sf-card-d">Futuristic &amp; Playful</span>
+          <span class="mono sf-card-c"><i style="background:#6E6F82"></i>Cosmic Twilight Purple</span>
+        </button>
+        <button class="sf-card" type="button" data-go="sf-tastemaker">
+          <span class="sf-card-img"><img src="images/santafe/c32.jpg" width="1200" height="575" alt="" loading="lazy" width="2000" height="1009"></span>
+          <span class="mono sf-card-no">Trim 03</span>
+          <span class="sf-card-t">Tastemaker</span>
+          <span class="sf-card-d">Unique &amp; Stylish</span>
+          <span class="mono sf-card-c"><i style="background:#A6573F"></i>Satin Ember</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sf-sec sf-trim" id="sf-cultivator" aria-labelledby="sf-cultivator-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Trim study 01</p>
+        <h3 class="sf-h" id="sf-cultivator-h">Cultivator</h3>
+        <p class="sf-sub">Harmony &amp; Softness</p>
+        <p class="mono sf-kw">Luxurious fashion · Planning · Wellness · Family warmth</p>
+        <p class="mono sf-col"><i style="background:#936A5A"></i>Exterior · Eclipse Rose Metallic (#936A5A)</p>
+      </header>
+      <div class="sf-grp">
+        <p class="mono sf-lab">User profile &amp; moodboard</p>
+        <div class="case-imgs">
+          <img src="images/santafe/15.jpg" alt="Hyundai Santa Fe SCENE, board 15 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/16.jpg" alt="Hyundai Santa Fe SCENE, board 16 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Material board &amp; mood film</p>
+        <div class="case-imgs">
+          <img src="images/santafe/17.jpg" alt="Hyundai Santa Fe SCENE, board 17 of 36" loading="lazy" width="2000" height="1009">
+          <video width="1280" height="720" src="images/scene/13b.mp4" poster="images/scene/13b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 1"></video>
+          <img src="images/santafe/22.jpg" alt="Hyundai Santa Fe SCENE, board 21 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Interior application</p>
+        <div class="case-imgs">
+          <img src="images/santafe/19.jpg" alt="Hyundai Santa Fe SCENE, board 18 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/20.jpg" alt="Hyundai Santa Fe SCENE, board 19 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Exterior direction</p>
+        <div class="case-imgs">
+          <img src="images/santafe/21.jpg" alt="Hyundai Santa Fe SCENE, board 20 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+    </section>
+
+    <section class="sf-sec sf-trim" id="sf-catalyst" aria-labelledby="sf-catalyst-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Trim study 02</p>
+        <h3 class="sf-h" id="sf-catalyst-h">Catalyst</h3>
+        <p class="sf-sub">Futuristic &amp; Playful</p>
+        <p class="mono sf-kw">Strong protector · Playful · Full of curiosity · Family oriented</p>
+        <p class="mono sf-col"><i style="background:#6E6F82"></i>Exterior · Cosmic Twilight Purple (#6E6F82)</p>
+      </header>
+      <div class="sf-grp">
+        <p class="mono sf-lab">User profile &amp; moodboard</p>
+        <div class="case-imgs">
+          <img src="images/santafe/23.jpg" alt="Hyundai Santa Fe SCENE, board 22 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/24.jpg" alt="Hyundai Santa Fe SCENE, board 23 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Material board &amp; mood film</p>
+        <div class="case-imgs">
+          <img src="images/santafe/25.jpg" alt="Hyundai Santa Fe SCENE, board 24 of 36" loading="lazy" width="2000" height="1009">
+          <video width="1280" height="720" src="images/scene/20b.mp4" poster="images/scene/20b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 2"></video>
+          <img src="images/santafe/30.jpg" alt="Hyundai Santa Fe SCENE, board 28 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Interior application</p>
+        <div class="case-imgs">
+          <img src="images/santafe/27.jpg" alt="Hyundai Santa Fe SCENE, board 25 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/28.jpg" alt="Hyundai Santa Fe SCENE, board 26 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Exterior direction</p>
+        <div class="case-imgs">
+          <img src="images/santafe/29.jpg" alt="Hyundai Santa Fe SCENE, board 27 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+    </section>
+
+    <section class="sf-sec sf-trim" id="sf-tastemaker" aria-labelledby="sf-tastemaker-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Trim study 03</p>
+        <h3 class="sf-h" id="sf-tastemaker-h">Tastemaker</h3>
+        <p class="sf-sub">Unique &amp; Stylish</p>
+        <p class="mono sf-kw">Confident style · Authority · Sets trends · Influential</p>
+        <p class="mono sf-col"><i style="background:#A6573F"></i>Exterior · Satin Ember (#A6573F)</p>
+      </header>
+      <div class="sf-grp">
+        <p class="mono sf-lab">User profile &amp; moodboard</p>
+        <div class="case-imgs">
+          <img src="images/santafe/31.jpg" alt="Hyundai Santa Fe SCENE, board 29 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/32.jpg" alt="Hyundai Santa Fe SCENE, board 30 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Material board &amp; mood film</p>
+        <div class="case-imgs">
+          <img src="images/santafe/33.jpg" alt="Hyundai Santa Fe SCENE, board 31 of 36" loading="lazy" width="2000" height="1009">
+          <video width="1078" height="638" src="images/scene/27b.mp4" poster="images/scene/27b.jpg" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" aria-label="Hyundai Santa Fe SCENE mood film for interior direction 3"></video>
+          <img src="images/santafe/38.jpg" alt="Hyundai Santa Fe SCENE, board 35 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Interior application</p>
+        <div class="case-imgs">
+          <img src="images/santafe/35.jpg" alt="Hyundai Santa Fe SCENE, board 32 of 36" loading="lazy" width="2000" height="1009">
+          <img src="images/santafe/36.jpg" alt="Hyundai Santa Fe SCENE, board 33 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+      <div class="sf-grp">
+        <p class="mono sf-lab">Exterior direction</p>
+        <div class="case-imgs">
+          <img src="images/santafe/37.jpg" alt="Hyundai Santa Fe SCENE, board 34 of 36" loading="lazy" width="2000" height="1009">
+        </div>
+      </div>
+    </section>
+
+    <section class="sf-sec" id="sf-summary" aria-labelledby="sf-summary-h">
+      <header class="sf-head">
+        <p class="eyebrow mono">Summary</p>
+        <h3 class="sf-h" id="sf-summary-h">MX6 overview</h3>
+      </header>
+      <div class="case-imgs">
+        <img src="images/santafe/39.jpg" alt="Hyundai Santa Fe SCENE, board 36 of 36" loading="lazy" width="2000" height="1009">
+      </div>
+    </section>
     <a class="enter case-end" href="#work">← Back to work</a>
   </div>
 </section>
@@ -1058,6 +1241,26 @@ a.cp-btn{text-decoration:none;display:inline-block}
       if(ok){ err.hidden=true; try{sessionStorage.setItem('salomon-ok',H);}catch(e){} open(); }
       else { err.hidden=false; input.select(); }
     });
+  })();
+
+  /* ---------- Santa Fe SCENE section nav ---------- */
+  (function(){
+    const box=$('santa-fe-scene'); if(!box) return;
+    const btns=[...box.querySelectorAll('[data-go]')];
+    const navBtns=[...box.querySelectorAll('.sf-nav [data-go]')];
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      const t=$(b.dataset.go); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    }));
+    const secs=navBtns.map(b=>$(b.dataset.go)).filter(Boolean);
+    function mark(){
+      const bar=box.querySelector('.case-bar').getBoundingClientRect().bottom+120;
+      let cur=secs[0];
+      secs.forEach(s=>{ if(s.getBoundingClientRect().top<=bar) cur=s; });
+      if(box.scrollTop+box.clientHeight>=box.scrollHeight-4) cur=secs[secs.length-1];
+      navBtns.forEach(b=>{ const on=b.dataset.go===cur.id; b.setAttribute('aria-current',on?'true':'false'); if(on&&b.scrollIntoView&&box.querySelector('.sf-nav').scrollWidth>box.querySelector('.sf-nav').clientWidth){ const n=box.querySelector('.sf-nav'); n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.clientWidth/2; } });
+    }
+    box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+    addEventListener('resize',mark); mark();
   })();
 
   /* ---------- copy buttons on the contact page ---------- */
