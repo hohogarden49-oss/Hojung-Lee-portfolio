@@ -337,6 +337,8 @@ a.cp-btn{text-decoration:none;display:inline-block}
 /* ---------- swatch hall ---------- */
 .hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:48px}
 .hall.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* line up image, labels, titles and descriptions across each row of cards */
+@supports (grid-template-rows:subgrid){.hall{row-gap:0}.hall > .tile{grid-row:span 4;grid-template-rows:subgrid;row-gap:12px;padding-bottom:clamp(28px,3vw,44px)}.hall > .tile > *{align-self:start}}
 .group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:var(--lichen)}
 .group-head h3{margin:0;color:var(--copper);font-weight:500}
 .group-head + .hall{margin-top:24px}
@@ -470,7 +472,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
     </div>
 
     <div class="group-head" id="cmf">
-      <h3 class="mono">CMF Projects</h3><span class="mono">03</span>
+      <h3 class="mono">CMF Projects</h3><span class="mono">04</span>
     </div>
     <div class="hall" id="hall-cmf"></div>
 
