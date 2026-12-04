@@ -215,12 +215,16 @@ a{color:inherit}
 .case-imgs img,.case-imgs video{display:block;width:100%;max-width:100%;height:auto;border-radius:4px;background:var(--moss)}
 .case-end{margin-top:clamp(40px,6vw,72px)}
 /* ---------- Santa Fe SCENE: overview + trim studies ---------- */
-.sf-nav{position:sticky;top:var(--sf-top,64px);z-index:3;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gut)) clamp(28px,4vw,48px);padding:10px var(--gutR) 10px var(--gut);background:rgba(244,239,228,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sf-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 clamp(28px,4vw,48px) -12px;min-width:0}
+.case-bar{position:sticky}
+.sf-nav-mini{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top,0px)/2);transform:translate(-50%,-50%) translateY(-6px);margin:0;max-width:calc(100% - 2 * var(--gut) - 200px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.sf-mini-on .sf-nav-mini{opacity:1;pointer-events:auto;z-index:1;transform:translate(-50%,-50%)}
+.sf-nav-mini button{padding:5px 10px}
 .sf-nav::-webkit-scrollbar{display:none}
 .sf-nav button{font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--lichen);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .sf-nav button:hover,.sf-nav button:focus-visible{color:var(--bone)}
 .sf-nav button[aria-current="true"]{color:var(--copper);border-color:var(--copper);background:rgba(158,79,30,.06)}
-.sf-sec{scroll-margin-top:calc(var(--sf-top,64px) + 72px)}
+.sf-sec{scroll-margin-top:96px}
 #sf-research,#sf-trims,.sf-trim,#sf-summary{margin-top:clamp(96px,12vw,168px)}
 .sf-head{display:grid;gap:8px;margin-bottom:clamp(24px,3vw,40px);max-width:60ch}
 .sf-head .eyebrow{margin:0}
@@ -242,6 +246,10 @@ a{color:inherit}
 .sf-card-c{color:var(--lichen);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:900px){
   .sf-cards{grid-template-columns:1fr}
+  .sf-nav:not(.sf-nav-mini){margin-left:0}
+  .sf-nav-mini{max-width:calc(100% - 2 * var(--gut) - 72px);left:auto;right:var(--gutR);transform:translateY(-50%) translateY(-6px)}
+  .sf-mini-on .sf-nav-mini{transform:translateY(-50%)}
+  .sf-mini-on .case-count{visibility:hidden}
 }
 /* ---------- passcode gate ---------- */
 .gate{display:grid;gap:14px;max-width:420px;padding-block:clamp(24px,4vw,48px)}
@@ -1240,22 +1248,29 @@ a.cp-btn{text-decoration:none;display:inline-block}
   /* ---------- Santa Fe SCENE section nav ---------- */
   (function(){
     const box=$('santa-fe-scene'); if(!box) return;
+    const nav=box.querySelector('.sf-nav'), bar=box.querySelector('.case-bar');
+    /* compact copy that slides into the top bar once the in-page nav scrolls away */
+    const mini=nav.cloneNode(true); mini.classList.add('sf-nav-mini'); mini.setAttribute('aria-hidden','true');
+    mini.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
+    bar.insertBefore(mini,bar.querySelector('.case-count'));
     const btns=[...box.querySelectorAll('[data-go]')];
     const navBtns=[...box.querySelectorAll('.sf-nav [data-go]')];
     btns.forEach(b=>b.addEventListener('click',()=>{
       const t=$(b.dataset.go); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
     }));
-    const secs=navBtns.map(b=>$(b.dataset.go)).filter(Boolean);
-    const nav=box.querySelector('.sf-nav');
-    function setTop(){ const h=box.querySelector('.case-bar').offsetHeight; if(h) box.style.setProperty('--sf-top',h+'px'); }
-    setTop(); addEventListener('resize',setTop);
+    const secs=[...nav.querySelectorAll('[data-go]')].map(b=>$(b.dataset.go)).filter(Boolean);
     function mark(){
-      setTop();
-      const bar=nav.getBoundingClientRect().bottom+80;
+      const barB=bar.getBoundingClientRect().bottom;
+      const away=nav.getBoundingClientRect().bottom<barB;
+      bar.classList.toggle('sf-mini-on',away);
+      mini.setAttribute('aria-hidden',away?'false':'true'); mini.querySelectorAll('button').forEach(b=>b.tabIndex=away?0:-1);
+      const line=barB+120;
       let cur=secs[0];
-      secs.forEach(s=>{ if(s.getBoundingClientRect().top<=bar) cur=s; });
+      secs.forEach(s=>{ if(s.getBoundingClientRect().top<=line) cur=s; });
       if(box.scrollTop>0&&box.scrollTop+box.clientHeight>=box.scrollHeight-4) cur=secs[secs.length-1];
-      navBtns.forEach(b=>{ const on=b.dataset.go===cur.id; b.setAttribute('aria-current',on?'true':'false'); if(on&&b.scrollIntoView&&box.querySelector('.sf-nav').scrollWidth>box.querySelector('.sf-nav').clientWidth){ const n=box.querySelector('.sf-nav'); n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.clientWidth/2; } });
+      navBtns.forEach(b=>b.setAttribute('aria-current',b.dataset.go===cur.id?'true':'false'));
+      const a=mini.querySelector('[aria-current="true"]');
+      if(a&&mini.scrollWidth>mini.clientWidth) mini.scrollLeft=a.offsetLeft-mini.clientWidth/2+a.clientWidth/2;
     }
     box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
     addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); mark();
