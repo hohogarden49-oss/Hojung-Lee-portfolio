@@ -233,6 +233,16 @@ a{color:inherit}
 .sf-desc{margin:4px 0 6px;max-width:none;color:var(--lichen);font-size:clamp(15px,1.2vw,17px);line-height:1.6}
 .sf-kw,.sf-col{margin:0;color:var(--lichen);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .sf-col i,.sf-card-c i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+/* clickable hotspot on a board + lightbox */
+.sf-hot-wrap{position:relative}
+.sf-hot{position:absolute;padding:0;border:2px solid transparent;border-radius:10px;background:transparent;cursor:zoom-in;transition:border-color .2s,background .2s}
+.sf-hot:hover,.sf-hot:focus-visible{border-color:var(--copper);background:rgba(158,79,30,.06);outline:none}
+.sf-hot-tag{position:absolute;right:6px;bottom:6px;padding:4px 8px;border-radius:999px;background:var(--copper);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.sf-zoom{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,18,16,.86);cursor:zoom-out}
+.sf-zoom[hidden]{display:none}
+.sf-zoom img{max-width:min(92vw,900px);max-height:88vh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.sf-zoom-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+
 #sf-summary,#sf-graphic{margin-top:clamp(32px,4vw,56px)}
 #sf-summary .sf-head,#sf-graphic .sf-head{margin-bottom:14px}
 .sf-grp + .sf-grp{margin-top:clamp(8px,1.2vw,16px)}
@@ -1097,7 +1107,10 @@ a.cp-btn{text-decoration:none;display:inline-block}
         <p class="eyebrow mono" id="sf-graphic-h">Graphic study</p>
       </header>
       <div class="case-imgs">
-        <img src="images/santafe/g1.jpg" alt="Cultivator interior graphic study: Digital Camo, Reframed — Hyundai's exterior pixel language reinterpreted as a softer door panel graphic" loading="lazy" width="2000" height="1505">
+        <div class="sf-hot-wrap">
+          <img src="images/santafe/g1.jpg" alt="Cultivator interior graphic study: Digital Camo, Reframed — Hyundai's exterior pixel language reinterpreted as a softer door panel graphic" loading="lazy" width="2000" height="1505">
+          <button type="button" class="sf-hot" data-zoom="images/santafe/g1-insp.jpg" data-zoom-alt="Inspiration references: pixel, halftone and digital camo pattern studies" style="left:4.8%;top:60.2%;width:12.7%;height:28.5%" aria-label="Enlarge inspiration references"><span class="sf-hot-tag mono">+ View</span></button>
+        </div>
       </div>
     </section>
     <a class="enter case-end" href="#work">← Back to projects</a>
@@ -1324,6 +1337,20 @@ a.cp-btn{text-decoration:none;display:inline-block}
     }
     box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
     addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); mark();
+  })();
+
+  /* ---------- board hotspots open a lightbox ---------- */
+  (function(){
+    const hots=document.querySelectorAll('.sf-hot'); if(!hots.length) return;
+    const box=document.createElement('div'); box.className='sf-zoom'; box.hidden=true;
+    box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Enlarged image');
+    box.innerHTML='<img alt=""><button type="button" class="sf-zoom-x" aria-label="Close">×</button>';
+    document.body.appendChild(box);
+    const im=box.querySelector('img'); let last=null;
+    function close(){ box.hidden=true; if(last) last.focus(); }
+    hots.forEach(h=>h.addEventListener('click',()=>{ last=h; im.src=h.dataset.zoom; im.alt=h.dataset.zoomAlt||''; box.hidden=false; box.querySelector('.sf-zoom-x').focus(); }));
+    box.addEventListener('click',close);
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ e.stopImmediatePropagation(); close(); } },true);
   })();
 
   /* ---------- copy buttons on the contact page ---------- */
