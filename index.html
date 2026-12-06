@@ -1341,16 +1341,45 @@ a.cp-btn{text-decoration:none;display:inline-block}
     addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); mark();
   })();
 
-  /* ---------- board hotspots open a lightbox ---------- */
+  /* ---------- board hotspots open a lightbox (grows out of the card) ---------- */
   (function(){
     const hots=document.querySelectorAll('.sf-hot'); if(!hots.length) return;
     const box=document.createElement('div'); box.className='sf-zoom'; box.hidden=true;
     box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Enlarged image');
     box.innerHTML='<img alt=""><button type="button" class="sf-zoom-x" aria-label="Close">×</button>';
     document.body.appendChild(box);
-    const im=box.querySelector('img'); let last=null;
-    function close(){ box.hidden=true; if(last) last.focus(); }
-    hots.forEach(h=>h.addEventListener('click',()=>{ last=h; im.src=h.dataset.zoom; im.alt=h.dataset.zoomAlt||''; box.hidden=false; box.querySelector('.sf-zoom-x').focus(); }));
+    const im=box.querySelector('img'), x=box.querySelector('.sf-zoom-x');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease='cubic-bezier(.2,.8,.2,1)';
+    let last=null, busy=false;
+    function from(){
+      const a=last.getBoundingClientRect(), b=im.getBoundingClientRect();
+      const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
+      const s=Math.min(a.width/b.width,a.height/b.height);
+      return 'translate('+dx+'px,'+dy+'px) scale('+s+')';
+    }
+    function open(h){
+      if(busy) return; last=h; busy=true;
+      im.src=h.dataset.zoom; im.alt=h.dataset.zoomAlt||'';
+      const go=()=>{
+        box.hidden=false; x.focus({preventScroll:true});
+        if(still||!im.animate){ busy=false; return; }
+        im.animate([{transform:from(),opacity:.4,borderRadius:'10px'},{transform:'none',opacity:1,borderRadius:'6px'}],{duration:460,easing:ease});
+        box.animate([{backgroundColor:'rgba(20,18,16,0)'},{backgroundColor:'rgba(20,18,16,.86)'}],{duration:320,easing:'ease-out'});
+        x.animate([{opacity:0},{opacity:1}],{duration:300,delay:200,fill:'backwards'}).onfinish=()=>{busy=false;};
+      };
+      (im.decode?im.decode():Promise.resolve()).then(go,go);
+    }
+    function close(){
+      if(box.hidden||busy) return;
+      const done=()=>{ box.hidden=true; busy=false; if(last) last.focus({preventScroll:true}); };
+      if(still||!im.animate) return done();
+      busy=true;
+      im.animate([{transform:'none',opacity:1},{transform:from(),opacity:.3}],{duration:360,easing:ease,fill:'forwards'}).onfinish=function(){ this.cancel(); done(); };
+      box.animate([{backgroundColor:'rgba(20,18,16,.86)'},{backgroundColor:'rgba(20,18,16,0)'}],{duration:360,easing:'ease-in',fill:'forwards'}).onfinish=function(){ setTimeout(()=>this.cancel(),0); };
+      x.animate([{opacity:1},{opacity:0}],{duration:150,fill:'forwards'}).onfinish=function(){ setTimeout(()=>this.cancel(),0); };
+    }
+    hots.forEach(h=>h.addEventListener('click',()=>open(h)));
     box.addEventListener('click',close);
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ e.stopImmediatePropagation(); close(); } },true);
   })();
