@@ -297,6 +297,9 @@ a{color:inherit}
 .cp-resume-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-resume-head .eyebrow{margin:0}
 .cp-resume-note{color:var(--lichen);font-size:11px}
+.cp-resume-wrap{position:relative;width:100%;max-width:920px;margin-inline:auto}
+.cp-resume-link{position:absolute;border-radius:3px;transition:background .2s}
+.cp-resume-link:hover,.cp-resume-link:focus-visible{background:rgba(158,79,30,.12);outline:none}
 .cp-resume-img{display:block;width:100%;max-width:920px;height:auto;margin-inline:auto;background:#F8F4EB;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 22px 50px -34px rgba(20,20,20,.28)}
 .cp-grid{width:100%;max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:stretch}
 .cp-main{display:grid;gap:clamp(36px,4vw,56px);min-width:0}
@@ -713,7 +716,12 @@ a.cp-btn{text-decoration:none;display:inline-block}
         <p class="eyebrow mono" id="resumeH">Résumé</p>
         <span class="cp-acts"><a class="cp-btn mono" href="https://drive.google.com/file/d/1hTIi8fKboqFLk7iwtCwDGsX3GAuvDv9M/view?usp=sharing" target="_blank" rel="noopener">View PDF ↗</a><a class="cp-btn mono" href="https://drive.google.com/uc?export=download&amp;id=1hTIi8fKboqFLk7iwtCwDGsX3GAuvDv9M" target="_blank" rel="noopener">Download PDF ↓</a></span>
       </div>
-      <img class="cp-resume-img" src="images/resume.jpg" alt="Résumé of Hojung Lee, CMF Designer: education at ArtCenter College of Design, CMF projects, experience at Tesla and Hyundai, skills and recognitions" width="1400" height="1812" loading="lazy">
+      <div class="cp-resume-wrap">
+        <img class="cp-resume-img" src="images/resume.jpg?v=2" alt="Résumé of Hojung Lee, CMF Designer: education at ArtCenter College of Design, CMF projects, experience at Tesla and Hyundai, skills and recognitions" width="1400" height="1812" loading="lazy">
+        <a class="cp-resume-link" href="mailto:hohogarden49@gmail.com" style="left:50.4%;top:6.1%;width:14.9%;height:1.6%" aria-label="Email hohogarden49@gmail.com"></a>
+        <a class="cp-resume-link" href="https://www.hojungdesign.com/" target="_blank" rel="noopener" style="left:50.4%;top:7.75%;width:17.7%;height:1.6%" aria-label="Portfolio website hojungdesign.com"></a>
+        <a class="cp-resume-link" href="https://www.linkedin.com/in/ho-jung-lee-743983282/" target="_blank" rel="noopener" style="left:50.4%;top:9.5%;width:29.1%;height:1.6%" aria-label="LinkedIn profile"></a>
+      </div>
     </section>
   </div>
 </section>
