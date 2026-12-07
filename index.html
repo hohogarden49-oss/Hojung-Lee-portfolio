@@ -242,7 +242,13 @@ a{color:inherit}
 @media (hover:none){.sf-hot-tag{opacity:.85;transform:none;width:18px;height:18px;font-size:13px;right:6px;top:6px}}
 .sf-zoom{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,18,16,.86);cursor:zoom-out}
 .sf-zoom[hidden]{display:none}
-.sf-zoom img{max-width:min(92vw,900px);max-height:88vh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.sf-zoom-fig{margin:0;display:flex;flex-direction:column;align-items:center;max-width:min(92vw,900px);transform-origin:center}
+.sf-zoom img{display:block;max-width:100%;max-height:88vh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.sf-zoom-fig.has-cap img{max-height:calc(88vh - 150px)}
+.sf-zoom-cap{margin-top:18px;max-width:min(560px,92vw);color:#F4EFE4;text-align:left;cursor:auto}
+.sf-zoom-cap[hidden]{display:none}
+.sf-zoom-t{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#E9B48F}
+.sf-zoom-d{margin:0;font-size:15px;line-height:1.6;color:rgba(244,239,228,.88)}
 .sf-zoom-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 
 #sf-summary,#sf-graphic{margin-top:clamp(32px,4vw,56px)}
@@ -1113,7 +1119,10 @@ a.cp-btn{text-decoration:none;display:inline-block}
           <img src="images/santafe/g1.jpg?v=5" alt="Cultivator interior graphic study: Digital Camo, Reframed — Hyundai's exterior pixel language reinterpreted as a softer door panel graphic" loading="lazy" width="2000" height="1572">
           <button type="button" class="sf-hot" data-zoom="images/santafe/g1-insp.jpg" data-zoom-alt="Inspiration references: pixel, halftone and digital camo pattern studies" style="left:4.8%;top:57.6%;width:12.7%;height:27.3%" aria-label="Enlarge inspiration references"><span class="sf-hot-tag" aria-hidden="true">+</span></button>
         </div>
-        <img src="images/santafe/g2.jpg?v=3" alt="Catalyst interior graphic study: On the Way to the Stars — dune contours become flowing light toward the Milky Way on the door panel" loading="lazy" width="2000" height="1505">
+        <div class="sf-hot-wrap">
+          <img src="images/santafe/g2.jpg?v=3" alt="Catalyst interior graphic study: On the Way to the Stars — dune contours become flowing light toward the Milky Way on the door panel" loading="lazy" width="2000" height="1505">
+          <button type="button" class="sf-hot" data-zoom="images/santafe/g2-insp.jpg" data-zoom-alt="Graphic inspiration references: flowing line, halftone and layered contour patterns" data-zoom-title="Graphic Inspiration" data-zoom-text="The cosmos invites endless curiosity. Layered forms build a sense of depth, while flowing lines draw the eye inward creating the feeling of moving deeper into the universe." style="left:4.9%;top:60.4%;width:13%;height:27.7%" aria-label="Enlarge graphic inspiration references"><span class="sf-hot-tag" aria-hidden="true">+</span></button>
+        </div>
       </div>
     </section>
     <a class="enter case-end" href="#work">← Back to projects</a>
@@ -1347,25 +1356,31 @@ a.cp-btn{text-decoration:none;display:inline-block}
     const hots=document.querySelectorAll('.sf-hot'); if(!hots.length) return;
     const box=document.createElement('div'); box.className='sf-zoom'; box.hidden=true;
     box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Enlarged image');
-    box.innerHTML='<img alt=""><button type="button" class="sf-zoom-x" aria-label="Close">×</button>';
+    box.innerHTML='<figure class="sf-zoom-fig"><img alt=""><figcaption class="sf-zoom-cap" hidden><p class="sf-zoom-t mono"></p><p class="sf-zoom-d"></p></figcaption></figure><button type="button" class="sf-zoom-x" aria-label="Close">×</button>';
     document.body.appendChild(box);
-    const im=box.querySelector('img'), x=box.querySelector('.sf-zoom-x');
+    const fig=box.querySelector('.sf-zoom-fig'), im=box.querySelector('img'), x=box.querySelector('.sf-zoom-x'), cap=box.querySelector('.sf-zoom-cap');
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ease='cubic-bezier(.2,.8,.2,1)';
     let last=null, busy=false;
     function from(){
-      const a=last.getBoundingClientRect(), b=im.getBoundingClientRect();
-      const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
+      const a=last.getBoundingClientRect(), b=im.getBoundingClientRect(), f=fig.getBoundingClientRect();
       const s=Math.min(a.width/b.width,a.height/b.height);
+      /* scale the figure about its centre so the image lands on the card */
+      const fcx=f.left+f.width/2, fcy=f.top+f.height/2;
+      const icx=fcx+((b.left+b.width/2)-fcx)*s, icy=fcy+((b.top+b.height/2)-fcy)*s;
+      const dx=(a.left+a.width/2)-icx, dy=(a.top+a.height/2)-icy;
       return 'translate('+dx+'px,'+dy+'px) scale('+s+')';
     }
     function open(h){
       if(busy) return; last=h; busy=true;
       im.src=h.dataset.zoom; im.alt=h.dataset.zoomAlt||'';
+      const t=h.dataset.zoomTitle||'', d=h.dataset.zoomText||'';
+      cap.querySelector('.sf-zoom-t').textContent=t; cap.querySelector('.sf-zoom-d').textContent=d;
+      cap.hidden=!(t||d); fig.classList.toggle('has-cap',!!(t||d));
       const go=()=>{
         box.hidden=false; x.focus({preventScroll:true});
-        if(still||!im.animate){ busy=false; return; }
-        im.animate([{transform:from(),opacity:.4,borderRadius:'10px'},{transform:'none',opacity:1,borderRadius:'6px'}],{duration:460,easing:ease});
+        if(still||!fig.animate){ busy=false; return; }
+        fig.animate([{transform:from(),opacity:.4},{transform:'none',opacity:1}],{duration:460,easing:ease});
         box.animate([{backgroundColor:'rgba(20,18,16,0)'},{backgroundColor:'rgba(20,18,16,.86)'}],{duration:320,easing:'ease-out'});
         x.animate([{opacity:0},{opacity:1}],{duration:300,delay:200,fill:'backwards'}).onfinish=()=>{busy=false;};
       };
@@ -1374,14 +1389,14 @@ a.cp-btn{text-decoration:none;display:inline-block}
     function close(){
       if(box.hidden||busy) return;
       const done=()=>{ box.hidden=true; busy=false; if(last) last.focus({preventScroll:true}); };
-      if(still||!im.animate) return done();
+      if(still||!fig.animate) return done();
       busy=true;
-      im.animate([{transform:'none',opacity:1},{transform:from(),opacity:.3}],{duration:360,easing:ease,fill:'forwards'}).onfinish=function(){ this.cancel(); done(); };
+      fig.animate([{transform:'none',opacity:1},{transform:from(),opacity:.3}],{duration:360,easing:ease,fill:'forwards'}).onfinish=function(){ this.cancel(); done(); };
       box.animate([{backgroundColor:'rgba(20,18,16,.86)'},{backgroundColor:'rgba(20,18,16,0)'}],{duration:360,easing:'ease-in',fill:'forwards'}).onfinish=function(){ setTimeout(()=>this.cancel(),0); };
       x.animate([{opacity:1},{opacity:0}],{duration:150,fill:'forwards'}).onfinish=function(){ setTimeout(()=>this.cancel(),0); };
     }
     hots.forEach(h=>h.addEventListener('click',()=>open(h)));
-    box.addEventListener('click',close);
+    box.addEventListener('click',e=>{ if(!cap.contains(e.target)) close(); });
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ e.stopImmediatePropagation(); close(); } },true);
   })();
 
