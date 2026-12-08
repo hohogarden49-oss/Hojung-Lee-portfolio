@@ -342,21 +342,26 @@ a{color:inherit}
 .cp-send{padding:11px 20px;border-color:var(--copper);color:var(--copper)}
 .cp-send:hover:not(:disabled){background:var(--copper);color:#fff}
 .cp-send:disabled{opacity:.5;cursor:default}
-.cmt-pill{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--copper);background:rgba(244,239,228,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--copper);font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 28px -16px rgba(20,20,20,.45);transition:background .2s,color .2s,transform .2s}
+.cmt-pill{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:95;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--copper);background:rgba(244,239,228,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--copper);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 8px 22px -14px rgba(20,20,20,.5);transition:background .2s,color .2s,transform .2s}
+.cmt-pill::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 10px;border-radius:999px;background:var(--bone);color:#F4EFE4;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.cmt-pill:hover::after,.cmt-pill:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+@media (hover:none){.cmt-pill::after{display:none}}
 .cmt-pill:hover,.cmt-pill:focus-visible{background:var(--copper);color:#fff;outline:none}
 .cmt-pill[aria-expanded="true"]{opacity:0;pointer-events:none}
-.cmt-panel{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:96;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;padding:20px;border-radius:18px;background:#F8F4EB;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(20,20,20,.5);display:grid;gap:16px}
+.cmt-panel{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:96;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;padding:16px 18px;border-radius:18px;background:#F8F4EB;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(20,20,20,.5);display:grid;gap:12px}
 .cmt-panel:not([hidden]){animation:cmtIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes cmtIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cmt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .cmt-eye{margin:0 0 4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
-.cmt-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:20px;line-height:1.2}
+.cmt-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:17px;line-height:1.2}
 .cmt-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);font-size:18px;line-height:1;cursor:pointer}
 .cmt-x:hover,.cmt-x:focus-visible{border-color:var(--copper);color:var(--copper);outline:none}
-.cmt-form{display:grid;gap:14px}
+.cmt-form{display:grid;gap:10px}
+.cmt-form .cp-f{gap:5px}
+.cmt-form .cp-f input,.cmt-form .cp-f textarea{padding:9px 12px;font-size:15px}
 .cmt-form .cp-send{margin-left:auto}
 @media (prefers-reduced-motion:reduce){.cmt-panel:not([hidden]){animation:none}}
-@media (max-width:600px){.cmt-panel{right:0;left:0;bottom:0;width:auto;max-height:85vh;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:600px){.cmt-panel{right:0;left:0;bottom:0;width:auto;max-height:62vh;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 .cp-resume-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-resume-head .eyebrow{margin:0}
 .cp-resume-note{color:var(--lichen);font-size:11px}
@@ -1236,7 +1241,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
 </div>
 
 <!-- project comments: pill appears while a case study is open -->
-<button type="button" class="cmt-pill mono" id="cmtPill" hidden aria-expanded="false" aria-controls="cmtPanel"><span aria-hidden="true">✎</span> Leave a comment</button>
+<button type="button" class="cmt-pill" id="cmtPill" hidden aria-expanded="false" aria-controls="cmtPanel" aria-label="Leave a comment" data-tip="Leave a comment"><span aria-hidden="true">✎</span></button>
 <div class="cmt-panel" id="cmtPanel" role="dialog" aria-modal="false" aria-labelledby="cmtH" hidden>
   <div class="cmt-top">
     <div><p class="mono cmt-eye">Comment on</p><h3 class="cmt-h" id="cmtH">Project</h3></div>
@@ -1245,7 +1250,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
   <form class="cmt-form" id="cmtForm" novalidate>
     <label class="cp-f"><span class="mono">Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
     <label class="cp-f"><span class="mono">Email <i>(optional, for a reply)</i></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-    <label class="cp-f"><span class="mono">Comment</span><textarea name="message" rows="4" required maxlength="2000" placeholder="Thoughts on this project?"></textarea></label>
+    <label class="cp-f"><span class="mono">Comment</span><textarea name="message" rows="3" required maxlength="2000" placeholder="Thoughts on this project?"></textarea></label>
     <input class="cp-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cp-form-end"><p class="cp-form-msg" id="cmtMsg" role="status" aria-live="polite"></p><button class="cp-btn mono cp-send" type="submit">Send →</button></div>
   </form>
@@ -1479,7 +1484,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
       if(a&&mini.scrollWidth>mini.clientWidth) mini.scrollLeft=a.offsetLeft-mini.clientWidth/2+a.clientWidth/2;
     }
     box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
-    addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); mark();
+    addEventListener('resize',mark); addEventListener('hashchange',()=>setTimeout(mark,50)); addEventListener('load',mark); setTimeout(mark,60); mark();
   })();
 
   /* ---------- board hotspots open a lightbox (grows out of the card) ---------- */
@@ -1545,7 +1550,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
     pill.addEventListener('click',()=>{ panel.hidden=false; pill.setAttribute('aria-expanded','true'); say(''); f.querySelector('[name=name]').focus({preventScroll:true}); });
     $('cmtClose').addEventListener('click',close);
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!panel.hidden){ e.stopImmediatePropagation(); close(); } },true);
-    addEventListener('hashchange',()=>setTimeout(sync,0)); sync();
+    addEventListener('hashchange',()=>setTimeout(sync,0)); setTimeout(sync,0); addEventListener('load',sync);
     f.addEventListener('submit',async e=>{
       e.preventDefault();
       const d=Object.fromEntries(new FormData(f));
