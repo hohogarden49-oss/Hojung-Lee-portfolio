@@ -329,6 +329,22 @@ a{color:inherit}
 .contact-page .case-body{display:grid;gap:clamp(72px,9vw,140px);padding-bottom:clamp(56px,7vw,110px)}
 .contact-page .cp-grid{min-height:calc(100vh - 160px);align-content:center}
 .cp-resume{width:100%;max-width:1180px;margin-inline:auto;display:grid;gap:20px;min-width:0}
+.cp-note{width:100%;max-width:1180px;margin-inline:auto;display:grid;gap:20px;min-width:0}
+.cp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;max-width:920px;width:100%;margin-inline:auto}
+.cp-f{display:grid;gap:8px;min-width:0}
+.cp-f > span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lichen)}
+.cp-f > span i{font-style:normal;text-transform:none;letter-spacing:0;opacity:.8}
+.cp-f input,.cp-f textarea{font:inherit;font-size:16px;color:var(--bone);background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-width:0;resize:vertical;transition:border-color .2s,background .2s}
+.cp-f input:focus,.cp-f textarea:focus{outline:none;border-color:var(--copper);background:rgba(255,255,255,.7)}
+.cp-f-wide{grid-column:1/-1}
+.cp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cp-form-end{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cp-form-msg{margin:0;font-size:14px;color:var(--lichen);min-height:1.4em}
+.cp-form-msg.ok{color:#3E6B4E}.cp-form-msg.err{color:#A1392B}
+.cp-send{padding:11px 20px;border-color:var(--copper);color:var(--copper)}
+.cp-send:hover:not(:disabled){background:var(--copper);color:#fff}
+.cp-send:disabled{opacity:.5;cursor:default}
+@media (max-width:700px){.cp-form{grid-template-columns:1fr}}
 .cp-resume-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-resume-head .eyebrow{margin:0}
 .cp-resume-note{color:var(--lichen);font-size:11px}
@@ -765,6 +781,22 @@ a.cp-btn{text-decoration:none;display:inline-block}
       </dl>
       </div>
     </div>
+    <section class="cp-note" aria-labelledby="noteH">
+      <div class="cp-resume-head">
+        <p class="eyebrow mono" id="noteH">Leave a note</p>
+        <span class="mono cp-resume-note">Comments, questions or just hello. It comes straight to my inbox.</span>
+      </div>
+      <form class="cp-form" id="noteForm" novalidate>
+        <label class="cp-f"><span class="mono">Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+        <label class="cp-f"><span class="mono">Email <i>(optional, if you'd like a reply)</i></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+        <label class="cp-f cp-f-wide"><span class="mono">Message</span><textarea name="message" rows="5" required maxlength="2000" placeholder="Which project caught your eye?"></textarea></label>
+        <input class="cp-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cp-f-wide cp-form-end">
+          <p class="cp-form-msg" id="noteMsg" role="status" aria-live="polite"></p>
+          <button class="cp-btn mono cp-send" type="submit">Send note →</button>
+        </div>
+      </form>
+    </section>
     <section class="cp-resume" aria-labelledby="resumeH">
       <div class="cp-resume-head">
         <p class="eyebrow mono" id="resumeH">Résumé</p>
@@ -1484,6 +1516,29 @@ a.cp-btn{text-decoration:none;display:inline-block}
     hots.forEach(h=>h.addEventListener('click',()=>open(h)));
     box.addEventListener('click',e=>{ if(!cap.contains(e.target)) close(); });
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ e.stopImmediatePropagation(); close(); } },true);
+  })();
+
+  /* ---------- leave-a-note form (delivered by email through FormSubmit) ---------- */
+  (function(){
+    const f=$('noteForm'); if(!f) return;
+    const msg=$('noteMsg'), btn=f.querySelector('.cp-send');
+    const say=(t,c)=>{ msg.textContent=t; msg.className='cp-form-msg'+(c?' '+c:''); };
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=Object.fromEntries(new FormData(f));
+      if(d._honey) return;
+      if(!d.name.trim()||!d.message.trim()){ say('Please add your name and a message.','err'); return; }
+      if(d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ say('That email doesn\u2019t look right.','err'); return; }
+      btn.disabled=true; say('Sending\u2026');
+      try{
+        const r=await fetch('https://formsubmit.co/ajax/hohogarden49@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({name:d.name,email:d.email||'(not given)',message:d.message,_subject:'Portfolio note from '+d.name,_template:'table',_captcha:'false'})});
+        const j=await r.json().catch(()=>({}));
+        if(!r.ok||String(j.success)==='false') throw new Error(j.message||'failed');
+        f.reset(); say('Thank you, your note is on its way.','ok');
+      }catch(err){ say('Couldn\u2019t send right now. You can email hohogarden49@gmail.com instead.','err'); }
+      btn.disabled=false;
+    });
   })();
 
   /* ---------- copy buttons on the contact page ---------- */
