@@ -174,13 +174,11 @@ a{color:inherit}
 .work .tile .sw{aspect-ratio:4/3}
 .hall.pwall{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:20px}
 .hall.pwall > .tile{grid-column:span 3}
+.work .pwall .tile .sw{aspect-ratio:16/11}
+.pwall .tile .sw .no,.pwall .tile .sw .pal{display:none}
 .hall.pwall > .tile{grid-template-columns:minmax(0,1fr)}
 .hall.pwall > .tile > *{min-width:0}
 .hall.pwall .tile .sw img{width:100%;height:100%;max-width:100%;object-fit:cover}
-.hall.pwall > .tile.feat{grid-column:span 4}
-.work .pwall .tile.feat .sw{aspect-ratio:16/9}
-.hall.pwall.filtered > .tile{grid-column:span 4}
-.work .pwall.filtered .tile .sw{aspect-ratio:16/9}
 .wall > .tile[hidden]{display:none}
 .wf{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid var(--line)}
 .wf-anchor{position:absolute;top:0;left:0;width:0;height:0}
@@ -1231,12 +1229,12 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const projects = [
       {cat:'cmf',feat:1,t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/01.jpg', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
       {cat:'cmf',feat:1,t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=2', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
-      {cat:'cmf',feat:1,t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
+      {cat:'cmf',feat:1,t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', pos:'10% 50%', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
       {cat:'auto',t:'Community Based Utility Vehicle', b:'Rivian', d:'Interior + Exterior', img:'images/cbuv.jpg', page:'cbuv', s:'An EV shaped for adventure and the community around it.', c:['#5E6A63','#B9AE9A','#2B302D','#D9D3C6']},
       {cat:'auto',t:'Modern Interior, after the 904', b:'Porsche 904', d:'Interior · Heritage', img:'images/porsche/cover.jpg', page:'porsche', s:'904 heritage reinterpreted for joy and self-expression.', c:['#7A2E22','#C9B79C','#2E2C2A','#EAE4D8']},
       {cat:'auto',t:'AI Luxury', b:'Lincoln', d:'Interior', img:'images/lincoln/01.jpg', page:'lincoln', s:'Luxury where intelligence and nature share the cabin.', c:['#4F6B5C','#D8D2C4','#8B7B65','#1F2623']},
       {cat:'auto',t:'The New 7 Series', b:'BMW · 2025', d:'Interior Sketch', img:'images/bmw/cover.jpg', pos:'0% 50%', page:'bmw', s:'A three-week sketch study: a cabin that balances composure and alertness.', c:['#5F7488','#D8CFC2','#2A2D31','#9AA3AC']},
-      {cat:'cmf',t:'Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
+      {cat:'cmf',t:'Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', pos:'0% 50%', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
   ];
 
   /* ---------- chip ---------- */
@@ -1305,9 +1303,9 @@ a.cp-btn{text-decoration:none;display:inline-block}
   }
   ftabs.forEach(b=>b.addEventListener('click',()=>{
     /* keep the tabs where they are on screen while the wall above them changes height */
-    const bar=b.parentElement, y=bar.getBoundingClientRect().top;
+    const bar=b.parentElement, y=bar.getBoundingClientRect().top, sy=scrollY;
     setFilter(b.dataset.f);
-    const dy=bar.getBoundingClientRect().top-y; if(Math.abs(dy)>1) scrollBy(0,dy);
+    requestAnimationFrame(()=>{ const dy=bar.getBoundingClientRect().top-y; if(Math.abs(dy)>1) scrollTo(0,scrollY+dy); });
   }));
   /* the intro index links (#cmf, #auto) land on the wall with that filter on */
   const hashFilter=()=>{ const h=location.hash.slice(1); if(h==='cmf'||h==='auto') setFilter(h); };
