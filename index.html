@@ -488,6 +488,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
   .hall,.hall.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hall.pwall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hall.pwall > .tile,.hall.pwall > .tile.feat,.hall.pwall.filtered > .tile{grid-column:auto}
+  .pwall .tile[href="#santa-fe-scene"] .sw img{object-position:50% 100%!important}
   .work .pwall .tile .sw,.work .pwall .tile.feat .sw,.work .pwall.filtered .tile .sw{aspect-ratio:4/3}
   .split{grid-template-columns:1fr}
   .half + .half{border-left:0;border-top:1px solid var(--line)}
@@ -568,7 +569,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
           <div class="ix">
             <a href="#cmf"><span class="mono n">01</span><b>CMF Projects</b><span class="mono c">Hyundai · Rivian · Honda</span></a>
             <div class="ix-peek"><div class="ix-row">
-              <a href="#santa-fe-scene" class="ix-th"><img src="images/santafe/card.jpg" alt="" loading="lazy"><span class="mono">Santa Fe SCENE</span></a>
+              <a href="#santa-fe-scene" class="ix-th"><img src="images/santafe/card.jpg?v=3" alt="" loading="lazy" style="object-position:50% 100%"><span class="mono">Santa Fe SCENE</span></a>
               <a href="#rivian-cmf" class="ix-th"><img src="images/rivian-cmf.jpg?v=2" alt="" loading="lazy" style="object-position:50% 42%"><span class="mono">Adventure EV</span></a>
               <a href="#honda-e" class="ix-th"><img src="images/honda-e.jpg" alt="" loading="lazy"><span class="mono">Honda E</span></a>
             </div></div>
@@ -1229,7 +1230,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
 
   /* one wall: the three key CMF projects first, then automotive design, then footwear */
   const projects = [
-      {cat:'cmf',feat:1,t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/card.jpg', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
+      {cat:'cmf',feat:1,t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/card.jpg?v=3', pos:'50% 50%', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
       {cat:'cmf',feat:1,t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=2', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
       {cat:'cmf',feat:1,t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
       {cat:'auto',t:'Community Based Utility Vehicle', b:'Rivian', d:'Interior + Exterior', img:'images/cbuv.jpg', page:'cbuv', s:'An EV shaped for adventure and the community around it.', c:['#5E6A63','#B9AE9A','#2B302D','#D9D3C6']},
