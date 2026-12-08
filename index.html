@@ -1365,6 +1365,19 @@ a.cp-btn{text-decoration:none;display:inline-block}
   sPrev.addEventListener('click',()=>stripStep(-1));
   sNext.addEventListener('click',()=>stripStep(1));
   track.addEventListener('scroll',stripState,{passive:true});
+  /* a normal mouse wheel moves the strip sideways; at either end the page scrolls on as usual */
+  track.addEventListener('wheel',e=>{
+    if(e.ctrlKey || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+    const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?track.clientWidth:1);
+    const max=track.scrollWidth-track.clientWidth;
+    if((d>0 && track.scrollLeft<max-1) || (d<0 && track.scrollLeft>1)){
+      e.preventDefault();
+      track.style.scrollSnapType='none';   /* snapping would pull small wheel steps back */
+      track.scrollLeft=Math.max(0,Math.min(max,track.scrollLeft+d));
+      clearTimeout(wheelIdle); wheelIdle=setTimeout(()=>{ track.style.scrollSnapType=''; },220);
+    }
+  },{passive:false});
+  let wheelIdle=0;
   addEventListener('resize',stripState);
   stripState();
 
