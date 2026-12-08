@@ -172,20 +172,8 @@ a{color:inherit}
 .work-note{margin:0;color:var(--lichen);font-size:11px}
 .work .group-head{margin-top:clamp(28px,4vw,48px)}
 .work .tile .sw{aspect-ratio:4/3}
-.hall.pwall{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:20px}
-.hall.pwall > .tile{grid-column:span 3}
-.work .pwall .tile .sw{aspect-ratio:16/11}
-.pwall .tile .sw .no,.pwall .tile .sw .pal{display:none}
-.hall.pwall > .tile{grid-template-columns:minmax(0,1fr)}
-.hall.pwall > .tile > *{min-width:0}
-.hall.pwall .tile .sw img{width:100%;height:100%;max-width:100%;object-fit:cover}
+.work #hall-cmf .tile .sw{aspect-ratio:16/9}
 .wall > .tile[hidden]{display:none}
-.wf{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid var(--line)}
-.wf-anchor{position:absolute;top:0;left:0;width:0;height:0}
-.wf button{font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--lichen);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.wf button sup{font-size:9px;margin-left:3px;vertical-align:4px;opacity:.7}
-.wf button:hover,.wf button:focus-visible{color:var(--bone);border-color:rgba(20,20,20,.4);outline:none}
-.wf button[aria-selected="true"]{color:var(--copper);border-color:var(--copper);background:rgba(158,79,30,.06)}
 #work,#cmf,#auto,#experience,#contact{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
 .on-intro .nav-home{display:none}
 @media (max-width:900px){
@@ -517,10 +505,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
   .hero-stage{grid-template-columns:1fr}
   .name.r{text-align:left}
   .hall,.hall.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hall.pwall{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hall.pwall > .tile,.hall.pwall > .tile.feat,.hall.pwall.filtered > .tile{grid-column:auto}
-  .work .pwall .tile .sw,.work .pwall .tile.feat .sw,.work .pwall.filtered .tile .sw{aspect-ratio:4/3}
-  .split{grid-template-columns:1fr}
+        .split{grid-template-columns:1fr}
   .half + .half{border-left:0;border-top:1px solid var(--line)}
   .strip{height:auto!important}
   .strip-pin{position:static;height:auto;padding-block:72px}
@@ -632,13 +617,15 @@ a.cp-btn{text-decoration:none;display:inline-block}
       <p class="mono work-note">Click to open the case study</p>
     </div>
 
-    <div class="wf" role="tablist" aria-label="Filter projects">
-      <span id="cmf" class="wf-anchor" aria-hidden="true"></span><span id="auto" class="wf-anchor" aria-hidden="true"></span>
-      <button type="button" role="tab" class="mono" data-f="all" aria-selected="true">All <sup>08</sup></button>
-      <button type="button" role="tab" class="mono" data-f="cmf" aria-selected="false">CMF <sup>04</sup></button>
-      <button type="button" role="tab" class="mono" data-f="auto" aria-selected="false">Automotive Design <sup>04</sup></button>
+    <div class="group-head" id="cmf">
+      <h3 class="mono">CMF Projects</h3><span class="mono">04</span>
     </div>
-    <div class="hall pwall" id="hall-all" aria-live="polite"></div>
+    <div class="hall" id="hall-cmf"></div>
+
+    <div class="group-head" id="auto">
+      <h3 class="mono">Automotive Design Projects</h3><span class="mono">04</span>
+    </div>
+    <div class="hall" id="hall-auto"></div>
   </div>
 </section>
 <!-- CAREER STRIP -->
@@ -1274,17 +1261,20 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const gu = {matte:'~5 GU', satin:'~35 GU', gloss:'~90 GU', brushed:'~20 GU'};
   const finName = {matte:'Matte', satin:'Satin', gloss:'Gloss', brushed:'Brushed'};
 
-  /* one wall: the three key CMF projects first, then automotive design, then footwear */
-  const projects = [
-      {cat:'cmf',feat:1,t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/card-starry.jpg?v=4', imgM:'images/santafe/card-starry-m.jpg?v=4', pos:'50% 0%', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
-      {cat:'cmf',feat:1,t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=2', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
-      {cat:'cmf',feat:1,t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', pos:'10% 50%', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
-      {cat:'auto',t:'Community Based Utility Vehicle', b:'Rivian', d:'Interior + Exterior', img:'images/cbuv.jpg', page:'cbuv', s:'An EV shaped for adventure and the community around it.', c:['#5E6A63','#B9AE9A','#2B302D','#D9D3C6']},
-      {cat:'auto',t:'Modern Interior, after the 904', b:'Porsche 904', d:'Interior · Heritage', img:'images/porsche/cover.jpg', page:'porsche', s:'904 heritage reinterpreted for joy and self-expression.', c:['#7A2E22','#C9B79C','#2E2C2A','#EAE4D8']},
-      {cat:'auto',t:'AI Luxury', b:'Lincoln', d:'Interior', img:'images/lincoln/01.jpg', page:'lincoln', s:'Luxury where intelligence and nature share the cabin.', c:['#4F6B5C','#D8D2C4','#8B7B65','#1F2623']},
-      {cat:'auto',t:'The New 7 Series', b:'BMW · 2025', d:'Interior Sketch', img:'images/bmw/cover.jpg', pos:'0% 50%', page:'bmw', s:'A three-week sketch study: a cabin that balances composure and alertness.', c:['#5F7488','#D8CFC2','#2A2D31','#9AA3AC']},
-      {cat:'cmf',t:'Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', pos:'0% 50%', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
-  ];
+  const groups = {
+    cmf: [
+      {t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/card-starry.jpg?v=4', imgM:'images/santafe/card-starry-m.jpg?v=4', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
+      {t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=2', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
+      {t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
+      {t:'Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
+    ],
+    auto: [
+      {t:'Community Based Utility Vehicle', b:'Rivian', d:'Interior + Exterior', img:'images/cbuv.jpg', page:'cbuv', s:'An EV shaped for adventure and the community around it.', c:['#5E6A63','#B9AE9A','#2B302D','#D9D3C6']},
+      {t:'Modern Interior, after the 904', b:'Porsche 904', d:'Interior · Heritage', img:'images/porsche/cover.jpg', page:'porsche', s:'904 heritage reinterpreted for joy and self-expression.', c:['#7A2E22','#C9B79C','#2E2C2A','#EAE4D8']},
+      {t:'AI Luxury', b:'Lincoln', d:'Interior', img:'images/lincoln/01.jpg', page:'lincoln', s:'Luxury where intelligence and nature share the cabin.', c:['#4F6B5C','#D8D2C4','#8B7B65','#1F2623']},
+      {t:'The New 7 Series', b:'BMW · 2025', d:'Interior Sketch', img:'images/bmw/cover.jpg', pos:'0% 50%', page:'bmw', s:'A three-week sketch study: a cabin that balances composure and alertness.', c:['#5F7488','#D8CFC2','#2A2D31','#9AA3AC']}
+    ]
+  };
 
   /* ---------- chip ---------- */
   const chip = document.getElementById('chip');
@@ -1333,32 +1323,16 @@ a.cp-btn{text-decoration:none;display:inline-block}
     let t=0;(function drift(){t+=.008;chip.style.setProperty('--mx',(50+35*Math.cos(t))+'%');chip.style.setProperty('--my',(35+20*Math.sin(t*1.3))+'%');requestAnimationFrame(drift);})();
   }
 
-  /* ---------- project wall + filter ---------- */
-  const wall=$('hall-all');
-  projects.forEach((p,i)=>{
+  /* ---------- swatch hall ---------- */
+  Object.keys(groups).forEach(k=>{ const hall=$('hall-'+k);
+  groups[k].forEach((p,i)=>{
     const a=document.createElement('a');
-    a.className='tile'+(p.feat?' feat':''); a.dataset.cat=p.cat; a.href='#'+p.page;
+    a.className='tile'; if(p.page){a.href='#'+p.page;} else {a.href='https://hojungdesign.myportfolio.com'; a.target='_blank'; a.rel='noopener';}
     a.style.setProperty('--c1',p.c[0]); a.style.setProperty('--c2',p.c[2]);
-    const pal=p.cat.indexOf('cmf')>-1?'<div class="pal">'+p.c.map(c=>'<i style="--p:'+c+'"></i>').join('')+'</div>':'';
-    a.innerHTML='<div class="sw has-img">'+(p.imgM?'<picture><source media="(max-width:900px)" srcset="'+p.imgM+'">':'')+'<img src="'+p.img+'" alt="'+p.t+' cover" loading="lazy"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>'+(p.imgM?'</picture>':'')+'<span class="no">'+String(i+1).padStart(2,'0')+'</span>'+pal+'</div>'+
+    a.innerHTML='<div class="sw'+(p.img?' has-img':'')+'">'+(p.img?(p.imgM?'<picture><source media="(max-width:900px)" srcset="'+p.imgM+'">':'')+'<img src="'+p.img+'" alt="'+p.t+' cover" loading="lazy"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>'+(p.imgM?'</picture>':''):'<div class="layer"></div>')+'<span class="no">'+String(i+1).padStart(2,'0')+'</span>'+(k==='auto'?'':'<div class="pal">'+p.c.map(c=>'<i style="--p:'+c+'"></i>').join('')+'</div>')+'</div>'+
       '<div class="meta mono"><span>'+p.b+'</span><span>'+p.d+'</span></div><h3>'+p.t+'</h3><p>'+p.s+'</p>';
-    wall.appendChild(a);
-  });
-  const ftabs=[...document.querySelectorAll('.wf [data-f]')];
-  function setFilter(f){
-    ftabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f?'true':'false'));
-    wall.querySelectorAll('.tile').forEach(t=>{ t.hidden=!(f==='all'||t.dataset.cat.split(' ').includes(f)); });
-    wall.classList.toggle('filtered',f!=='all');
-  }
-  ftabs.forEach(b=>b.addEventListener('click',()=>{
-    /* keep the tabs where they are on screen while the wall above them changes height */
-    const bar=b.parentElement, y=bar.getBoundingClientRect().top, sy=scrollY;
-    setFilter(b.dataset.f);
-    requestAnimationFrame(()=>{ const dy=bar.getBoundingClientRect().top-y; if(Math.abs(dy)>1) scrollTo(0,scrollY+dy); });
-  }));
-  /* the intro index links (#cmf, #auto) land on the wall with that filter on */
-  const hashFilter=()=>{ const h=location.hash.slice(1); if(h==='cmf'||h==='auto') setFilter(h); };
-  addEventListener('hashchange',hashFilter); hashFilter();
+    hall.appendChild(a);
+  });});
 
   /* ---------- strip art: generated material studies ---------- */
   const hues={moss:['#24382F','#6E8A74'],clay:['#3A2A22','#B47E5C'],steel:['#22282C','#8D99A3'],rose:['#3A2526','#B07A7C'],copper:['#2E1F16','#D9895A']};
