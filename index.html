@@ -329,8 +329,6 @@ a{color:inherit}
 .contact-page .case-body{display:grid;gap:clamp(72px,9vw,140px);padding-bottom:clamp(56px,7vw,110px)}
 .contact-page .cp-grid{min-height:calc(100vh - 160px);align-content:center}
 .cp-resume{width:100%;max-width:1180px;margin-inline:auto;display:grid;gap:20px;min-width:0}
-.cp-note{width:100%;max-width:1180px;margin-inline:auto;display:grid;gap:20px;min-width:0}
-.cp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;max-width:920px;width:100%;margin-inline:auto}
 .cp-f{display:grid;gap:8px;min-width:0}
 .cp-f > span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lichen)}
 .cp-f > span i{font-style:normal;text-transform:none;letter-spacing:0;opacity:.8}
@@ -344,7 +342,21 @@ a{color:inherit}
 .cp-send{padding:11px 20px;border-color:var(--copper);color:var(--copper)}
 .cp-send:hover:not(:disabled){background:var(--copper);color:#fff}
 .cp-send:disabled{opacity:.5;cursor:default}
-@media (max-width:700px){.cp-form{grid-template-columns:1fr}}
+.cmt-pill{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--copper);background:rgba(244,239,228,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--copper);font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 28px -16px rgba(20,20,20,.45);transition:background .2s,color .2s,transform .2s}
+.cmt-pill:hover,.cmt-pill:focus-visible{background:var(--copper);color:#fff;outline:none}
+.cmt-pill[aria-expanded="true"]{opacity:0;pointer-events:none}
+.cmt-panel{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:96;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;padding:20px;border-radius:18px;background:#F8F4EB;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(20,20,20,.5);display:grid;gap:16px}
+.cmt-panel:not([hidden]){animation:cmtIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes cmtIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cmt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cmt-eye{margin:0 0 4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.cmt-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:20px;line-height:1.2}
+.cmt-x{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--bone);font-size:18px;line-height:1;cursor:pointer}
+.cmt-x:hover,.cmt-x:focus-visible{border-color:var(--copper);color:var(--copper);outline:none}
+.cmt-form{display:grid;gap:14px}
+.cmt-form .cp-send{margin-left:auto}
+@media (prefers-reduced-motion:reduce){.cmt-panel:not([hidden]){animation:none}}
+@media (max-width:600px){.cmt-panel{right:0;left:0;bottom:0;width:auto;max-height:85vh;border-radius:18px 18px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 .cp-resume-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .cp-resume-head .eyebrow{margin:0}
 .cp-resume-note{color:var(--lichen);font-size:11px}
@@ -781,22 +793,6 @@ a.cp-btn{text-decoration:none;display:inline-block}
       </dl>
       </div>
     </div>
-    <section class="cp-note" aria-labelledby="noteH">
-      <div class="cp-resume-head">
-        <p class="eyebrow mono" id="noteH">Leave a note</p>
-        <span class="mono cp-resume-note">Comments, questions or just hello. It comes straight to my inbox.</span>
-      </div>
-      <form class="cp-form" id="noteForm" novalidate>
-        <label class="cp-f"><span class="mono">Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
-        <label class="cp-f"><span class="mono">Email <i>(optional, if you'd like a reply)</i></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-        <label class="cp-f cp-f-wide"><span class="mono">Message</span><textarea name="message" rows="5" required maxlength="2000" placeholder="Which project caught your eye?"></textarea></label>
-        <input class="cp-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="cp-f-wide cp-form-end">
-          <p class="cp-form-msg" id="noteMsg" role="status" aria-live="polite"></p>
-          <button class="cp-btn mono cp-send" type="submit">Send note →</button>
-        </div>
-      </form>
-    </section>
     <section class="cp-resume" aria-labelledby="resumeH">
       <div class="cp-resume-head">
         <p class="eyebrow mono" id="resumeH">Résumé</p>
@@ -1240,6 +1236,22 @@ a.cp-btn{text-decoration:none;display:inline-block}
 </footer>
 </div>
 
+<!-- project comments: pill appears while a case study is open -->
+<button type="button" class="cmt-pill mono" id="cmtPill" hidden aria-expanded="false" aria-controls="cmtPanel"><span aria-hidden="true">✎</span> Leave a comment</button>
+<div class="cmt-panel" id="cmtPanel" role="dialog" aria-modal="false" aria-labelledby="cmtH" hidden>
+  <div class="cmt-top">
+    <div><p class="mono cmt-eye">Comment on</p><h3 class="cmt-h" id="cmtH">Project</h3></div>
+    <button type="button" class="cmt-x" id="cmtClose" aria-label="Close">×</button>
+  </div>
+  <form class="cmt-form" id="cmtForm" novalidate>
+    <label class="cp-f"><span class="mono">Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+    <label class="cp-f"><span class="mono">Email <i>(optional, for a reply)</i></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+    <label class="cp-f"><span class="mono">Comment</span><textarea name="message" rows="4" required maxlength="2000" placeholder="Thoughts on this project?"></textarea></label>
+    <input class="cp-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cp-form-end"><p class="cp-form-msg" id="cmtMsg" role="status" aria-live="polite"></p><button class="cp-btn mono cp-send" type="submit">Send →</button></div>
+  </form>
+</div>
+
 
 
 <script>
@@ -1518,24 +1530,34 @@ a.cp-btn{text-decoration:none;display:inline-block}
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ e.stopImmediatePropagation(); close(); } },true);
   })();
 
-  /* ---------- leave-a-note form (delivered by email through FormSubmit) ---------- */
+  /* ---------- project comments (pill + panel, emailed through FormSubmit) ---------- */
   (function(){
-    const f=$('noteForm'); if(!f) return;
-    const msg=$('noteMsg'), btn=f.querySelector('.cp-send');
+    const pill=$('cmtPill'), panel=$('cmtPanel'), f=$('cmtForm'), msg=$('cmtMsg'), btn=f.querySelector('.cp-send');
+    let project='';
     const say=(t,c)=>{ msg.textContent=t; msg.className='cp-form-msg'+(c?' '+c:''); };
+    function close(){ if(panel.hidden) return; panel.hidden=true; pill.setAttribute('aria-expanded','false'); pill.focus({preventScroll:true}); }
+    function sync(){
+      const open=[...document.querySelectorAll('section.case')].find(c=>!c.hidden && c.id!=='contact-page');
+      if(open){ const h=open.querySelector('h2'); project=(h?h.textContent:open.id).trim(); $('cmtH').textContent=project; }
+      pill.hidden=!open; if(!open){ panel.hidden=true; pill.setAttribute('aria-expanded','false'); }
+    }
+    pill.addEventListener('click',()=>{ panel.hidden=false; pill.setAttribute('aria-expanded','true'); say(''); f.querySelector('[name=name]').focus({preventScroll:true}); });
+    $('cmtClose').addEventListener('click',close);
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&!panel.hidden){ e.stopImmediatePropagation(); close(); } },true);
+    addEventListener('hashchange',()=>setTimeout(sync,0)); sync();
     f.addEventListener('submit',async e=>{
       e.preventDefault();
       const d=Object.fromEntries(new FormData(f));
       if(d._honey) return;
-      if(!d.name.trim()||!d.message.trim()){ say('Please add your name and a message.','err'); return; }
+      if(!d.name.trim()||!d.message.trim()){ say('Please add your name and a comment.','err'); return; }
       if(d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ say('That email doesn\u2019t look right.','err'); return; }
       btn.disabled=true; say('Sending\u2026');
       try{
         const r=await fetch('https://formsubmit.co/ajax/hohogarden49@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-          body:JSON.stringify({name:d.name,email:d.email||'(not given)',message:d.message,_subject:'Portfolio note from '+d.name,_template:'table',_captcha:'false'})});
+          body:JSON.stringify({project:project,name:d.name,email:d.email||'(not given)',comment:d.message,_subject:'Portfolio comment on '+project+' from '+d.name,_template:'table',_captcha:'false'})});
         const j=await r.json().catch(()=>({}));
-        if(!r.ok||String(j.success)==='false') throw new Error(j.message||'failed');
-        f.reset(); say('Thank you, your note is on its way.','ok');
+        if(!r.ok||String(j.success)==='false') throw new Error('failed');
+        f.reset(); say('Thank you, your comment is on its way.','ok');
       }catch(err){ say('Couldn\u2019t send right now. You can email hohogarden49@gmail.com instead.','err'); }
       btn.disabled=false;
     });
