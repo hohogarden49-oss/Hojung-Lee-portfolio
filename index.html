@@ -1397,12 +1397,14 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const idxNav=side.querySelector('.index');
   const fitSide=()=>{
     side.style.setProperty('--chipH', cbox.offsetHeight+'px');
-    /* pin the list where it sits when closed, so hover previews only grow downward */
-    if(matchMedia('(min-width:901px)').matches && !side.querySelector('.ix:hover,.ix:focus-within')){
-      side.style.setProperty('--ixTop', Math.max(0,(cbox.offsetHeight-idxNav.offsetHeight)/2)+'px');
-    }
+    /* centre the list on the chip using its closed height, so hover previews only grow downward */
+    const closed=[...idxNav.querySelectorAll('.ix')].reduce((h,ix)=>h+ix.firstElementChild.offsetHeight+1,0)+1;
+    const chipEl=cbox.querySelector('.chip')||cbox;
+    side.style.setProperty('--ixTop', Math.max(0,(chipEl.offsetHeight-closed)/2)+'px');
   };
-  try{ new ResizeObserver(fitSide).observe(cbox); }catch(e){ addEventListener('resize',fitSide); }
+  try{ const ro=new ResizeObserver(fitSide); ro.observe(cbox); ro.observe(side); }catch(e){}
+  addEventListener('resize',fitSide); addEventListener('load',fitSide);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitSide);
   fitSide();
 
 
