@@ -158,7 +158,7 @@ a{color:inherit}
 .intro-lede{margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;text-wrap:balance}
 .intro-lede em{font-style:normal;color:var(--copper)}
 .index{display:grid;border-bottom:1px solid var(--line)}
-.index a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:baseline;padding-block:16px;border-top:1px solid var(--line);text-decoration:none}
+.index .ix > a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:baseline;padding-block:16px;text-decoration:none}
 .index .n{color:var(--copper);grid-row:span 2}
 .index b{font-weight:500;font-size:clamp(24px,2.5vw,34px);line-height:1.15;letter-spacing:-.025em;transition:color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .index .c{color:var(--lichen);font-size:11px}
@@ -191,6 +191,26 @@ a{color:inherit}
   linear-gradient(180deg,rgba(244,239,228,.6) 0%,rgba(244,239,228,0) 22%,rgba(244,239,228,0) 72%,var(--forest) 100%)}
 .stage-cap{position:absolute;z-index:2;right:var(--gutR);bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:0;color:rgba(20,20,20,.72);font-size:11px;transition:opacity .5s}
 .index a.is-on b{color:var(--copper)}
+@media (min-width:901px){.intro-side{align-content:start;padding-top:var(--ixTop,0px)}}
+.ix{border-top:1px solid var(--line)}
+.ix-peek{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ix-peek > .ix-row{overflow:hidden;min-height:0}
+.ix-row{display:flex;gap:8px;padding-left:40px}
+.ix:hover .ix-peek,.ix:focus-within .ix-peek{grid-template-rows:1fr;opacity:1}
+.ix:hover .ix-row,.ix:focus-within .ix-row{padding-bottom:16px}
+.ix-th{flex:1 1 0;min-width:0;display:grid;gap:5px;text-decoration:none;color:var(--lichen)}
+.ix-th img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--moss);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ix-th span{font-size:9.5px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.ix-th:hover img,.ix-th:focus-visible img{transform:translateY(-3px);box-shadow:0 10px 22px -14px rgba(20,20,20,.55)}
+.ix-th:hover span,.ix-th:focus-visible span{color:var(--copper)}
+.ix-th:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:4px}
+@media (hover:none){.ix-peek{display:none}}
+.scroll-cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;color:var(--lichen);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:opacity .4s,color .2s}
+.scroll-cue:hover,.scroll-cue:focus-visible{color:var(--copper)}
+.scroll-cue svg{animation:cueBob 1.8s ease-in-out infinite}
+.scroll-cue.gone{opacity:0;pointer-events:none}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}.ix-peek{transition:none}}
 .intro .readout dt{color:var(--lichen)}
 .nav.solid{background:rgba(244,239,228,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);mix-blend-mode:normal}
 @media (max-width:900px){
@@ -525,13 +545,31 @@ a.cp-btn{text-decoration:none;display:inline-block}
       </div>
       <div class="intro-side">
         <nav class="index" aria-label="Go to">
-          <a href="#cmf"><span class="mono n">01</span><b>CMF Projects</b><span class="mono c">Hyundai · Rivian · Honda</span></a>
-          <a href="#auto" data-show="rivian"><span class="mono n">02</span><b>Automotive Design</b><span class="mono c">Rivian · Porsche · Lincoln · BMW</span></a>
-          <a href="#experience" data-show="hyundai,tesla"><span class="mono n">03</span><b>Experience</b><span class="mono c">Hyundai · Tesla · ArtCenter</span></a>
+          <div class="ix">
+            <a href="#cmf"><span class="mono n">01</span><b>CMF Projects</b><span class="mono c">Hyundai · Rivian · Honda</span></a>
+            <div class="ix-peek"><div class="ix-row">
+              <a href="#santa-fe-scene" class="ix-th"><img src="images/santafe/01.jpg" alt="" loading="lazy"><span class="mono">Santa Fe SCENE</span></a>
+              <a href="#rivian-cmf" class="ix-th"><img src="images/rivian-cmf.jpg?v=2" alt="" loading="lazy" style="object-position:50% 42%"><span class="mono">Adventure EV</span></a>
+              <a href="#honda-e" class="ix-th"><img src="images/honda-e.jpg" alt="" loading="lazy"><span class="mono">Honda E</span></a>
+            </div></div>
+          </div>
+          <div class="ix">
+            <a href="#auto" data-show="rivian"><span class="mono n">02</span><b>Automotive Design</b><span class="mono c">Rivian · Porsche · Lincoln · BMW</span></a>
+            <div class="ix-peek"><div class="ix-row">
+              <a href="#cbuv" class="ix-th"><img src="images/cbuv.jpg" alt="" loading="lazy"><span class="mono">Rivian CBUV</span></a>
+              <a href="#porsche" class="ix-th"><img src="images/porsche/cover.jpg" alt="" loading="lazy"><span class="mono">Porsche 904</span></a>
+              <a href="#lincoln" class="ix-th"><img src="images/lincoln/01.jpg" alt="" loading="lazy"><span class="mono">Lincoln</span></a>
+              <a href="#bmw" class="ix-th"><img src="images/bmw/cover.jpg" alt="" loading="lazy" style="object-position:0% 50%"><span class="mono">BMW 7</span></a>
+            </div></div>
+          </div>
+          <div class="ix">
+            <a href="#experience" data-show="hyundai,tesla"><span class="mono n">03</span><b>Experience</b><span class="mono c">Hyundai · Tesla · ArtCenter</span></a>
+          </div>
         </nav>
       </div>
     </div>
     <p class="stage-cap mono" id="stageCap" aria-live="polite"></p>
+    <a class="scroll-cue mono" href="#work" aria-label="Scroll down to projects"><span>Scroll</span><svg viewBox="0 0 16 24" width="14" height="22" aria-hidden="true"><path d="M8 2v18M2 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -1282,7 +1320,14 @@ a.cp-btn{text-decoration:none;display:inline-block}
 
   /* ---------- centre the index on the chip itself (not chip + controls) ---------- */
   const side=document.querySelector('.intro-side'), cbox=$('chipbox');
-  const fitSide=()=>{ side.style.setProperty('--chipH', cbox.offsetHeight+'px'); };
+  const idxNav=side.querySelector('.index');
+  const fitSide=()=>{
+    side.style.setProperty('--chipH', cbox.offsetHeight+'px');
+    /* pin the list where it sits when closed, so hover previews only grow downward */
+    if(matchMedia('(min-width:901px)').matches && !side.querySelector('.ix:hover,.ix:focus-within')){
+      side.style.setProperty('--ixTop', Math.max(0,(cbox.offsetHeight-idxNav.offsetHeight)/2)+'px');
+    }
+  };
   try{ new ResizeObserver(fitSide).observe(cbox); }catch(e){ addEventListener('resize',fitSide); }
   fitSide();
 
@@ -1312,6 +1357,8 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const navEl=document.querySelector('.nav');
   const navBand=()=>navEl.classList.toggle('solid',scrollY>24);
   addEventListener('scroll',navBand,{passive:true}); navBand();
+  const cue=document.querySelector('.scroll-cue');
+  if(cue){ const cueHide=()=>cue.classList.toggle('gone',scrollY>80); addEventListener('scroll',cueHide,{passive:true}); cueHide(); }
 
   /* ---------- private project gate (Salomon) ---------- */
   (function(){
