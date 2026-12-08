@@ -614,7 +614,6 @@ a.cp-btn{text-decoration:none;display:inline-block}
         </nav>
       </div>
     </div>
-    <p class="stage-cap mono" id="stageCap" aria-live="polite"></p>
     <a class="scroll-cue mono" href="#work" aria-label="Scroll down to projects"><span>Scroll</span><i aria-hidden="true"><svg viewBox="0 0 16 24" width="16" height="24"><path d="M8 2v18M2 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </div>
 </section>
@@ -1415,7 +1414,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
   let list=idle, li=0, timer=null;
   function show(k){
     Object.values(slides).forEach(im=>im.classList.toggle('on',im.dataset.k===k));
-    $('stageCap').textContent=caps[k]||'';
+
   }
   function play(l,ms){
     clearInterval(timer); list=l; li=0; show(list[0]);
