@@ -205,12 +205,15 @@ a{color:inherit}
 .ix-th:hover span,.ix-th:focus-visible span{color:var(--copper)}
 .ix-th:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:4px}
 @media (hover:none){.ix-peek{display:none}}
-.scroll-cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;color:var(--lichen);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:opacity .4s,color .2s}
-.scroll-cue:hover,.scroll-cue:focus-visible{color:var(--copper)}
-.scroll-cue svg{animation:cueBob 1.8s ease-in-out infinite}
+.scroll-cue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--bone);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:opacity .4s,color .2s}
+.scroll-cue i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--copper);color:var(--copper);background:rgba(244,239,228,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px -12px rgba(20,20,20,.5);transition:background .2s,color .2s}
+.scroll-cue:hover i,.scroll-cue:focus-visible i{background:var(--copper);color:#fff}
+.scroll-cue:hover,.scroll-cue:focus-visible{color:var(--copper);outline:none}
+.scroll-cue i{animation:cueBob 1.8s ease-in-out infinite}
+@media (max-width:900px){.scroll-cue{position:fixed;left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none}.scroll-cue span{display:none}}
 .scroll-cue.gone{opacity:0;pointer-events:none}
 @keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}.ix-peek{transition:none}}
+@media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none}.ix-peek{transition:none}}
 .intro .readout dt{color:var(--lichen)}
 .nav.solid{background:rgba(244,239,228,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);mix-blend-mode:normal}
 @media (max-width:900px){
@@ -569,7 +572,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
       </div>
     </div>
     <p class="stage-cap mono" id="stageCap" aria-live="polite"></p>
-    <a class="scroll-cue mono" href="#work" aria-label="Scroll down to projects"><span>Scroll</span><svg viewBox="0 0 16 24" width="14" height="22" aria-hidden="true"><path d="M8 2v18M2 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="scroll-cue mono" href="#work" aria-label="Scroll down to projects"><span>Scroll</span><i aria-hidden="true"><svg viewBox="0 0 16 24" width="14" height="20"><path d="M8 2v18M2 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </div>
 </section>
 
