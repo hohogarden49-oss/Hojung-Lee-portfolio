@@ -20,19 +20,59 @@ img{max-width:100%}
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-1EJT0V2BN2');
-  /* project pages open via #hash without a reload: record each one as a view_project event */
+  /* ---- what visitors actually do (single-page site: everything happens by #hash and clicks) ---- */
   (function(){
-    var last='';
+    var last='', openAt=0, openId='', marks={};
+    function caseName(sec){ var h=sec&&sec.querySelector('h2'); return h?h.textContent.trim():(sec?sec.id:''); }
+    function closeCase(){
+      if(!openId) return;
+      var secs=Math.round((Date.now()-openAt)/1000);
+      if(secs>1) gtag('event','project_time',{project_id:openId,project_name:caseName(document.getElementById(openId)),seconds:secs});
+      openId='';
+    }
     function track(){
       var id=(location.hash||'').slice(1);
-      if(!id||id===last) return; last=id;
-      var sec=document.getElementById(id);
+      if(id===last) return; last=id;
+      var sec=id?document.getElementById(id):null;
+      closeCase();
       if(!sec||!sec.classList.contains('case')) return;
-      var h=sec.querySelector('h2');
-      gtag('event','view_project',{project_id:id,project_name:h?h.textContent.trim():id});
+      var name=caseName(sec);
+      /* a page_view per project, so each one shows up by name in Reports > Pages and screens */
+      gtag('event','page_view',{page_title:name+' | Hojung Lee',page_location:location.origin+'/'+id,page_path:'/'+id});
+      gtag('event','view_project',{project_id:id,project_name:name});
+      openId=id; openAt=Date.now(); marks={};
+      if(!sec.dataset.depthHooked){
+        sec.dataset.depthHooked='1';
+        sec.addEventListener('scroll',function(){
+          var p=(sec.scrollTop+sec.clientHeight)/sec.scrollHeight;
+          [25,50,75,100].forEach(function(m){
+            if(p>=m/100-0.01 && !marks[m] && openId===sec.id){ marks[m]=1; gtag('event','project_scroll',{project_id:sec.id,project_name:caseName(sec),percent:m}); }
+          });
+        },{passive:true});
+      }
     }
     window.addEventListener('hashchange',track);
     window.addEventListener('DOMContentLoaded',track);
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') closeCase(); else if(openId===''&&last) { last=''; track(); } });
+
+    /* every click on a link or button, with what it says and where on the site it was */
+    function where(el){
+      var c=el.closest('section.case'); if(c) return caseName(c);
+      var s=el.closest('section[id],nav[aria-label]'); return s?(s.id||s.getAttribute('aria-label')):'page';
+    }
+    document.addEventListener('click',function(e){
+      var el=e.target.closest('a,button'); if(!el) return;
+      var label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+      var tile=el.closest('.tile'); if(tile){ var h=tile.querySelector('h3'); if(h) label=h.textContent.trim(); }
+      var href=el.getAttribute('href')||'';
+      var kind=tile?'project_card':el.classList.contains('cmt-pill')?'comment_open':el.classList.contains('sf-hot')?'reference_zoom':
+        /mailto:/.test(href)?'email':/linkedin/.test(href)?'linkedin':/instagram/.test(href)?'instagram':/\.pdf/.test(href)?'resume_pdf':
+        el.closest('.index')?'intro_menu':el.closest('.nav')?'top_menu':el.closest('.sf-nav')?'project_menu':el.closest('.strip-nav')?'experience_arrow':'other';
+      gtag('event','click_item',{item_name:label,item_type:kind,click_location:where(el),link_url:href.slice(0,100)});
+    },true);
+    document.addEventListener('submit',function(e){
+      if(e.target.id==='cmtForm'){ var h=document.getElementById('cmtH'); gtag('event','comment_sent',{project_name:h?h.textContent:''}); }
+    },true);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
