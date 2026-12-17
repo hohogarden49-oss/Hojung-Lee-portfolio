@@ -83,8 +83,8 @@ img{max-width:100%}
 <style>
 /* Layout: one deep-forest stage; giant stacked name + a live finish chip as the hero, a pinned horizontal "career strip", an IN/BEYOND CMF split, a swatch hall, and a closing name wall. Single committed dark look. */
 :root{
-  --forest:#F4EFE4;      /* ground: warm ivory */
-  --moss:#E7E0D2;        /* raised surface */
+  --forest:#FFFFFF;      /* ground: clean white */
+  --moss:#F3F3F1;        /* raised surface */
   --bone:#141414;        /* primary text: near black */
   --lichen:#5F5B53;      /* secondary text, warm grey */
   --copper:#9E4F1E;      /* signature accent, deepened for ivory */
@@ -215,6 +215,21 @@ a{color:inherit}
 .work .group-head{margin-top:clamp(28px,4vw,48px)}
 .work .tile .sw{aspect-ratio:4/3}
 .work #hall-cmf .tile .sw{aspect-ratio:16/9}
+.work #hall-key .tile .sw{aspect-ratio:16/9}
+.hall.key{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hall.key .tile h3{font-size:clamp(22px,2vw,28px)}
+.more-wrap{display:flex;justify-content:center;margin-top:clamp(4px,1vw,12px)}
+.more-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.more-btn .cnt{color:var(--lichen)}
+.more-btn i{position:relative;width:11px;height:11px;margin-left:4px}
+.more-btn i::before,.more-btn i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .35s}
+.more-btn i::after{transform:rotate(90deg)}
+.more-btn[aria-expanded="true"] i::after{transform:rotate(0deg)}
+.more-btn:hover,.more-btn:focus-visible{border-color:var(--copper);color:var(--copper)}
+.more-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.more-panel.open{grid-template-rows:1fr;opacity:1}
+.more-panel.instant{transition:none}
+.more-in{overflow:hidden;min-height:0}
 .wall > .tile[hidden]{display:none}
 #work,#cmf,#auto,#experience,#contact{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
 .on-intro .nav-home{display:none}
@@ -232,8 +247,8 @@ a{color:inherit}
 /* on wide screens the photo stops growing and fades into the ivory at its sides */
 @media (min-width:1041px){.slide{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
 .stage-shade{position:absolute;inset:0;z-index:2;transform:translateZ(0);background:
-  linear-gradient(90deg,rgba(244,239,228,.70) 0%,rgba(244,239,228,.45) 36%,rgba(244,239,228,.80) 56%,rgba(244,239,228,.92) 100%),
-  linear-gradient(180deg,rgba(244,239,228,.6) 0%,rgba(244,239,228,0) 22%,rgba(244,239,228,0) 72%,var(--forest) 100%)}
+  linear-gradient(90deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.45) 36%,rgba(255,255,255,.80) 56%,rgba(255,255,255,.92) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,var(--forest) 100%)}
 .stage-cap{position:absolute;z-index:2;right:var(--gutR);bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:0;color:rgba(20,20,20,.72);font-size:11px;transition:opacity .5s}
 .index a.is-on b{color:var(--copper)}
 @media (min-width:901px){.intro-side{align-content:start;padding-top:var(--ixTop,0px)}}
@@ -259,9 +274,9 @@ a{color:inherit}
 @keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none}.ix-peek{transition:none}}
 .intro .readout dt{color:var(--lichen)}
-.nav.solid{background:rgba(244,239,228,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);mix-blend-mode:normal}
+.nav.solid{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);mix-blend-mode:normal}
 @media (max-width:900px){
-  .stage-shade{background:linear-gradient(180deg,rgba(244,239,228,.62),rgba(244,239,228,.55) 40%,rgba(244,239,228,.92) 70%,var(--forest))}
+  .stage-shade{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.55) 40%,rgba(255,255,255,.92) 70%,var(--forest))}
   .strip-track{scroll-padding-left:var(--gut)}
   .stage-cap{position:static;display:block;margin-top:28px;max-width:400px;text-align:left;line-height:1.5}
 }
@@ -270,7 +285,7 @@ a{color:inherit}
 
 /* ---------- case study overlay ---------- */
 .case{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--forest)}
-.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px;background:rgba(244,239,228,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .case-back{text-decoration:none}
 .case-back:hover{color:var(--copper)}
 .case-count{color:var(--lichen)}
@@ -374,7 +389,7 @@ a{color:inherit}
 .cp-send{padding:11px 20px;border-color:var(--copper);color:var(--copper)}
 .cp-send:hover:not(:disabled){background:var(--copper);color:#fff}
 .cp-send:disabled{opacity:.5;cursor:default}
-.cmt-pill{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:95;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--copper);background:rgba(244,239,228,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--copper);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 8px 22px -14px rgba(20,20,20,.5);transition:background .2s,color .2s,transform .2s}
+.cmt-pill{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:95;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--copper);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--copper);font-size:17px;line-height:1;cursor:pointer;box-shadow:0 8px 22px -14px rgba(20,20,20,.5);transition:background .2s,color .2s,transform .2s}
 .cmt-pill::after{content:attr(data-tip);position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 10px;border-radius:999px;background:var(--bone);color:#F4EFE4;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .cmt-pill:hover::after,.cmt-pill:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 @media (hover:none){.cmt-pill::after{display:none}}
@@ -661,15 +676,28 @@ a.cp-btn{text-decoration:none;display:inline-block}
       <p class="mono work-note">Click to open the case study</p>
     </div>
 
-    <div class="group-head" id="cmf">
-      <h3 class="mono">CMF Projects</h3><span class="mono">04</span>
+    <div class="group-head" id="key">
+      <h3 class="mono">Key Projects</h3><span class="mono">02</span>
     </div>
-    <div class="hall" id="hall-cmf"></div>
+    <div class="hall key" id="hall-key"></div>
 
-    <div class="group-head" id="auto">
-      <h3 class="mono">Automotive Design Projects</h3><span class="mono">04</span>
+    <div class="more-wrap">
+      <button type="button" class="more-btn mono" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><span class="lbl">View all projects</span> <span class="cnt">(08)</span><i aria-hidden="true"></i></button>
     </div>
-    <div class="hall" id="hall-auto"></div>
+
+    <div class="more-panel" id="morePanel" inert>
+      <div class="more-in">
+        <div class="group-head" id="cmf">
+          <h3 class="mono">CMF Projects</h3><span class="mono">04</span>
+        </div>
+        <div class="hall" id="hall-cmf"></div>
+
+        <div class="group-head" id="auto">
+          <h3 class="mono">Automotive Design Projects</h3><span class="mono">04</span>
+        </div>
+        <div class="hall" id="hall-auto"></div>
+      </div>
+    </div>
   </div>
 </section>
 <!-- CAREER STRIP -->
@@ -1369,7 +1397,8 @@ a.cp-btn{text-decoration:none;display:inline-block}
   }
 
   /* ---------- swatch hall ---------- */
-  Object.keys(groups).forEach(k=>{ const hall=$('hall-'+k);
+  groups.key = groups.cmf.slice(0,2);
+  Object.keys(groups).forEach(k=>{ const hall=$('hall-'+k); if(!hall) return;
   groups[k].forEach((p,i)=>{
     const a=document.createElement('a');
     a.className='tile'; if(p.page){a.href='#'+p.page;} else {a.href='https://hojungdesign.myportfolio.com'; a.target='_blank'; a.rel='noopener';}
@@ -1378,6 +1407,26 @@ a.cp-btn{text-decoration:none;display:inline-block}
       '<div class="meta mono"><span>'+p.b+'</span><span>'+p.d+'</span></div><h3>'+p.t+'</h3><p>'+p.s+'</p>';
     hall.appendChild(a);
   });});
+
+  /* ---------- view all projects ---------- */
+  const moreBtn=$('moreBtn'), morePanel=$('morePanel');
+  function setMore(open,instant){
+    if(instant){morePanel.classList.add('instant');}
+    morePanel.classList.toggle('open',open);
+    morePanel.inert=!open;
+    moreBtn.setAttribute('aria-expanded',open);
+    moreBtn.querySelector('.lbl').textContent=open?'Show less':'View all projects';
+    moreBtn.querySelector('.cnt').hidden=open;
+    if(instant){void morePanel.offsetHeight; morePanel.classList.remove('instant');}
+  }
+  moreBtn.addEventListener('click',()=>{
+    const open=moreBtn.getAttribute('aria-expanded')!=='true';
+    setMore(open,false);
+    if(!open && moreBtn.getBoundingClientRect().top<0) moreBtn.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  });
+  function goGroup(id){ setMore(true,true); const t=$(id); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  document.querySelectorAll('a[href="#cmf"],a[href="#auto"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); goGroup(a.getAttribute('href').slice(1));}));
+  if(location.hash==='#cmf'||location.hash==='#auto') setTimeout(()=>goGroup(location.hash.slice(1)),60);
 
   /* ---------- strip art: generated material studies ---------- */
   const hues={moss:['#24382F','#6E8A74'],clay:['#3A2A22','#B47E5C'],steel:['#22282C','#8D99A3'],rose:['#3A2526','#B07A7C'],copper:['#2E1F16','#D9895A']};
