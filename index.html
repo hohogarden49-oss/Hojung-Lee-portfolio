@@ -1324,7 +1324,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
   const groups = {
     cmf: [
       {t:'Santa Fe SCENE', b:'Hyundai', d:'Premium trim CMF+G', img:'images/santafe/01.jpg', page:'santa-fe-scene', s:'A new trim above the everyday, for young professionals and active people.', c:['#8E5A5C','#3B3634','#CDBFB3','#A88A6E']},
-      {t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=2', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
+      {t:'Adventure EV', b:'Rivian', d:'Sustainable Thinking + CMF', img:'images/rivian-cmf.jpg?v=3', pos:'50% 42%', page:'rivian-cmf', s:'Sustainable materials and nature-led color for an outdoor community.', c:['#6E7B5A','#C4A57A','#3A3F36','#E3DCCD']},
       {t:'Honda E', b:'Honda', d:'CMF Redesign', img:'images/honda-e.jpg', page:'honda-e', s:'A playful city car with a violet signature.', c:['#5B4A7A','#E6E1EA','#2C2A33','#B9A9CF']},
       {t:'Regional Edition', b:'Salomon', d:'Footwear CMF', img:'images/salomon/cover.jpg', page:'salomon', s:'Wear the colors of the places you explore.', c:['#5F6A5A','#C3B9A6','#2E302C','#8E7E68']}
     ],
@@ -1390,7 +1390,7 @@ a.cp-btn{text-decoration:none;display:inline-block}
     const a=document.createElement('a');
     a.className='tile'; if(p.page){a.href='#'+p.page;} else {a.href='https://hojungdesign.myportfolio.com'; a.target='_blank'; a.rel='noopener';}
     a.style.setProperty('--c1',p.c[0]); a.style.setProperty('--c2',p.c[2]);
-    a.innerHTML='<div class="sw'+(p.img?' has-img':'')+'">'+(p.img?(p.imgM?'<picture><source media="(max-width:900px)" srcset="'+p.imgM+'">':'')+'<img src="'+p.img+'" alt="'+p.t+' cover" loading="lazy"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>'+(p.imgM?'</picture>':''):'<div class="layer"></div>')+'<span class="no">'+String(i+1).padStart(2,'0')+'</span>'+(k==='auto'?'':'<div class="pal">'+p.c.map(c=>'<i style="--p:'+c+'"></i>').join('')+'</div>')+'</div>'+
+    a.innerHTML='<div class="sw'+(p.img?' has-img':'')+'">'+(p.img?(p.imgM?'<picture><source media="(max-width:900px)" srcset="'+p.imgM+'">':'')+'<img src="'+p.img+'" alt="'+p.t+' cover" loading="'+(k==='key'?'eager':'lazy')+'" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split(\'?\')[0]+\'?r=\'+Date.now()}"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>'+(p.imgM?'</picture>':''):'<div class="layer"></div>')+'<span class="no">'+String(i+1).padStart(2,'0')+'</span>'+(k==='auto'?'':'<div class="pal">'+p.c.map(c=>'<i style="--p:'+c+'"></i>').join('')+'</div>')+'</div>'+
       '<div class="meta mono"><span>'+p.b+'</span><span>'+p.d+'</span></div><h3>'+p.t+'</h3><p>'+p.s+'</p>';
     hall.appendChild(a);
   });});
