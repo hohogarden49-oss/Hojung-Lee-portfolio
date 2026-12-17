@@ -215,24 +215,21 @@ a{color:inherit}
 .work .group-head{margin-top:clamp(28px,4vw,48px)}
 .work .tile .sw{aspect-ratio:4/3}
 .work #hall-cmf .tile .sw{aspect-ratio:16/9}
-.work #hall-key .tile .sw{aspect-ratio:16/9}
+.work #hall-key .tile .sw,.work #hall-cmf .tile .sw{aspect-ratio:16/9}
 .hall.key{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hall.key .tile h3{font-size:clamp(22px,2vw,28px)}
-.more-wrap{display:flex;justify-content:center;margin-top:clamp(4px,1vw,12px)}
-.group-head#key{align-items:center}
-.more-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--bone);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:border-color .25s,color .25s,background .25s}
-.more-btn .cnt{color:var(--lichen)}
-.more-btn i{position:relative;width:11px;height:11px;margin-left:4px}
-.more-btn i::before,.more-btn i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .35s}
-.more-btn i::after{transform:rotate(90deg)}
-.more-btn[aria-expanded="true"] i::after{transform:rotate(0deg)}
-.more-btn:hover,.more-btn:focus-visible{border-color:var(--copper);color:var(--copper)}
-.more-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.more-panel.open{grid-template-rows:1fr;opacity:1}
-.more-panel.instant{transition:none}
-.more-in{overflow:hidden;min-height:0}
+.ptabs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);color:var(--lichen)}
+.ptabs-list{display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,32px)}
+.ptabs button{background:none;border:0;padding:0 0 4px;margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lichen);cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.ptabs button:hover{color:var(--bone)}
+.ptabs button[aria-selected="true"]{color:var(--copper);border-bottom-color:var(--copper)}
+.ptabs + .hall,.ptabs ~ .hall{margin-top:24px}
+.hall.fade-in{animation:hallIn .45s ease both}
+@keyframes hallIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hall.fade-in{animation:none}}
+@media (max-width:520px){.ptabs-list{gap:6px 14px;flex-wrap:nowrap}.ptabs button{font-size:10.5px;letter-spacing:.07em;white-space:nowrap}.ptabs-n{display:none}}
 .wall > .tile[hidden]{display:none}
-#work,#cmf,#auto,#experience,#contact{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+#work,#ptabs,#experience,#contact{scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
 .on-intro .nav-home{display:none}
 @media (max-width:900px){
   .intro-grid{grid-template-columns:minmax(0,400px);justify-items:stretch}
@@ -677,25 +674,17 @@ a.cp-btn{text-decoration:none;display:inline-block}
       <p class="mono work-note">Click to open the case study</p>
     </div>
 
-    <div class="group-head" id="key">
-      <h3 class="mono">Key Projects</h3>
-      <button type="button" class="more-btn mono" id="moreBtn" aria-expanded="false" aria-controls="morePanel"><span class="lbl">View all projects</span> <span class="cnt">(08)</span><i aria-hidden="true"></i></button>
-    </div>
-    <div class="hall key" id="hall-key"></div>
-
-    <div class="more-panel" id="morePanel" inert>
-      <div class="more-in">
-        <div class="group-head" id="cmf">
-          <h3 class="mono">CMF Projects</h3><span class="mono">04</span>
-        </div>
-        <div class="hall" id="hall-cmf"></div>
-
-        <div class="group-head" id="auto">
-          <h3 class="mono">Automotive Design Projects</h3><span class="mono">04</span>
-        </div>
-        <div class="hall" id="hall-auto"></div>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Project filter">
+      <div class="ptabs-list">
+        <button type="button" class="mono" role="tab" data-t="key" aria-selected="true" aria-controls="hall-key">Key Projects</button>
+        <button type="button" class="mono" role="tab" data-t="cmf" id="cmf" aria-selected="false" aria-controls="hall-cmf">CMF Projects</button>
+        <button type="button" class="mono" role="tab" data-t="auto" id="auto" aria-selected="false" aria-controls="hall-auto">Automotive Design</button>
       </div>
+      <span class="mono ptabs-n" id="ptabsN">02</span>
     </div>
+    <div class="hall key" id="hall-key" role="tabpanel"></div>
+    <div class="hall" id="hall-cmf" role="tabpanel" hidden></div>
+    <div class="hall" id="hall-auto" role="tabpanel" hidden></div>
   </div>
 </section>
 <!-- CAREER STRIP -->
@@ -1406,24 +1395,15 @@ a.cp-btn{text-decoration:none;display:inline-block}
     hall.appendChild(a);
   });});
 
-  /* ---------- view all projects ---------- */
-  const moreBtn=$('moreBtn'), morePanel=$('morePanel');
-  function setMore(open,instant){
-    if(instant){morePanel.classList.add('instant');}
-    morePanel.classList.toggle('open',open);
-    morePanel.inert=!open;
-    moreBtn.setAttribute('aria-expanded',open);
-    moreBtn.querySelector('.lbl').textContent=open?'Show less':'View all projects';
-    moreBtn.querySelector('.cnt').hidden=open;
-    if(instant){void morePanel.offsetHeight; morePanel.classList.remove('instant');}
+  /* ---------- project filter tabs ---------- */
+  const tabs=[...document.querySelectorAll('#ptabs [role="tab"]')], tabN={key:'02',cmf:'04',auto:'04'};
+  function showTab(k){
+    tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
+    ['key','cmf','auto'].forEach(t=>{const h=$('hall-'+t); const on=t===k; if(on&&h.hidden){h.hidden=false;h.classList.remove('fade-in');void h.offsetWidth;h.classList.add('fade-in');} else h.hidden=!on;});
+    $('ptabsN').textContent=tabN[k];
   }
-  moreBtn.addEventListener('click',()=>{
-    const open=moreBtn.getAttribute('aria-expanded')!=='true';
-    setMore(open,false);
-    if(open) setTimeout(()=>$('cmf').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),80);
-    else if(moreBtn.getBoundingClientRect().top<0) $('key').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-  });
-  function goGroup(id){ setMore(true,true); const t=$(id); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+  function goGroup(id){ showTab(id); $('ptabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
   document.querySelectorAll('a[href="#cmf"],a[href="#auto"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); goGroup(a.getAttribute('href').slice(1));}));
   if(location.hash==='#cmf'||location.hash==='#auto') setTimeout(()=>goGroup(location.hash.slice(1)),60);
 
